@@ -66,18 +66,36 @@ const ageRanges = [
   { label: '38+ yrs', min: 38, max: 85 }
 ]
 
-const hasActiveFilters = computed(() =>
-  Boolean(
-    filters.gender ||
-      filters.ageRange ||
-      filters.religion ||
-      filters.caste ||
-      filters.country ||
-      filters.state ||
-      filters.city ||
-      filters.search.trim()
-  )
-)
+const filtersOpen = ref(false)
+
+const activeFilterCount = computed(() => {
+  let count = 0
+  if (filters.gender) count++
+  if (filters.ageRange) count++
+  if (filters.religion) count++
+  if (filters.caste) count++
+  if (filters.country) count++
+  if (filters.state) count++
+  if (filters.city) count++
+  return count
+})
+
+const hasActiveFilters = computed(() => activeFilterCount.value > 0 || Boolean(filters.search.trim()))
+
+const activeExtraChips = computed(() => {
+  const chips: Array<{ key: keyof typeof filters; label: string }> = []
+  if (filters.ageRange) chips.push({ key: 'ageRange', label: filters.ageRange })
+  if (filters.religion) chips.push({ key: 'religion', label: filters.religion })
+  if (filters.caste) chips.push({ key: 'caste', label: filters.caste })
+  if (filters.city) chips.push({ key: 'city', label: filters.city })
+  else if (filters.state) chips.push({ key: 'state', label: filters.state })
+  else if (filters.country) chips.push({ key: 'country', label: filters.country })
+  return chips
+})
+
+function removeFilterChip(key: keyof typeof filters) {
+  filters[key] = ''
+}
 
 const queryParams = computed(() => {
   const selectedRange = ageRanges.find((r) => r.label === filters.ageRange)
@@ -276,105 +294,125 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 </script>
 
 <template>
-  <section class="filter-strip" aria-label="Filter biodatas">
-    <div class="filter-grid">
-      <select
-        id="filter-gender"
-        v-model="filters.gender"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.gender) }"
-        aria-label="Filter by gender"
-      >
-        <option value="">Gender</option>
-        <option value="Female">Female</option>
-        <option value="Male">Male</option>
-      </select>
+  <section class="filter-strip filter-strip--compact" aria-label="Filter biodatas">
+    <!-- Row 1: Search bar + Interactive Filters button -->
+    <div class="search-bar-row">
+      <div class="search-box">
+        <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          id="filter-search"
+          v-model="filters.search"
+          type="search"
+          class="search-box__input"
+          placeholder="Search city, education, caste..."
+        />
+        <button
+          v-if="filters.search"
+          type="button"
+          class="search-box__clear"
+          aria-label="Clear search"
+          @click="filters.search = ''"
+        >
+          ✕
+        </button>
+      </div>
 
-      <select
-        id="filter-age"
-        v-model="filters.ageRange"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.ageRange) }"
-        aria-label="Filter by age"
+      <button
+        id="btn-open-filters"
+        type="button"
+        class="filters-trigger"
+        :class="{ 'filters-trigger--active': activeFilterCount > 0 }"
+        @click="filtersOpen = true"
       >
-        <option value="">Age</option>
-        <option v-for="r in ageRanges" :key="r.label" :value="r.label">{{ r.label }}</option>
-      </select>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="7" y1="12" x2="17" y2="12" />
+          <line x1="10" y1="18" x2="14" y2="18" />
+        </svg>
+        <span>Filters</span>
+        <span v-if="activeFilterCount > 0" class="filters-trigger__badge">{{ activeFilterCount }}</span>
+      </button>
+    </div>
 
-      <select
-        id="filter-religion"
-        v-model="filters.religion"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.religion) }"
-        aria-label="Filter by religion"
+    <!-- Row 2: Single-line horizontally scrollable quick pills -->
+    <div class="quick-rail" role="group" aria-label="Quick filters">
+      <button
+        type="button"
+        class="quick-pill"
+        :class="{ 'quick-pill--active': filters.gender === '' }"
+        @click="filters.gender = ''"
       >
-        <option value="">Religion</option>
-        <option v-for="r in data?.facets.religions || []" :key="r" :value="r">{{ r }}</option>
-      </select>
+        All
+      </button>
+      <button
+        type="button"
+        class="quick-pill"
+        :class="{ 'quick-pill--active': filters.gender === 'Female' }"
+        @click="filters.gender = filters.gender === 'Female' ? '' : 'Female'"
+      >
+        Brides
+      </button>
+      <button
+        type="button"
+        class="quick-pill"
+        :class="{ 'quick-pill--active': filters.gender === 'Male' }"
+        @click="filters.gender = filters.gender === 'Male' ? '' : 'Male'"
+      >
+        Grooms
+      </button>
 
-      <select
-        id="filter-caste"
-        v-model="filters.caste"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.caste) }"
-        aria-label="Filter by caste"
-      >
-        <option value="">Caste</option>
-        <option v-for="c in data?.facets.castes || []" :key="c" :value="c">{{ c }}</option>
-      </select>
+      <span class="quick-rail__sep" aria-hidden="true" />
 
-      <select
-        id="filter-country"
-        v-model="filters.country"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.country) }"
-        aria-label="Filter by country"
+      <!-- Active removable chips -->
+      <button
+        v-for="chip in activeExtraChips"
+        :key="chip.key"
+        type="button"
+        class="quick-pill quick-pill--selected"
+        @click="removeFilterChip(chip.key)"
       >
-        <option value="">Country</option>
-        <option v-for="c in data?.facets.countries || []" :key="c" :value="c">{{ c }}</option>
-      </select>
+        <span>{{ chip.label }}</span>
+        <span class="quick-pill__x" aria-hidden="true">✕</span>
+      </button>
 
-      <select
-        id="filter-state"
-        v-model="filters.state"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.state) }"
-        aria-label="Filter by state"
+      <!-- Shortcut triggers when not yet selected -->
+      <button
+        v-if="!filters.religion"
+        type="button"
+        class="quick-pill quick-pill--ghost"
+        @click="filtersOpen = true"
       >
-        <option value="">State</option>
-        <option v-for="s in data?.facets.states || []" :key="s" :value="s">{{ s }}</option>
-      </select>
-
-      <select
-        id="filter-city"
-        v-model="filters.city"
-        class="filter-pill"
-        :class="{ 'filter-pill--active': Boolean(filters.city) }"
-        aria-label="Filter by city"
+        Religion ▾
+      </button>
+      <button
+        v-if="!filters.ageRange"
+        type="button"
+        class="quick-pill quick-pill--ghost"
+        @click="filtersOpen = true"
       >
-        <option value="">City</option>
-        <option v-for="c in data?.facets.cities || []" :key="c" :value="c">{{ c }}</option>
-      </select>
+        Age ▾
+      </button>
+      <button
+        v-if="!filters.city && !filters.state && !filters.country"
+        type="button"
+        class="quick-pill quick-pill--ghost"
+        @click="filtersOpen = true"
+      >
+        Location ▾
+      </button>
 
       <button
         v-if="hasActiveFilters"
         id="btn-clear-filters"
         type="button"
-        class="btn-link clear-btn"
+        class="quick-clear"
         @click="clearFilters"
       >
-        {{ t('clearFilters') }}
+        Reset
       </button>
-    </div>
-
-    <div class="search-row">
-      <input
-        id="filter-search"
-        v-model="filters.search"
-        type="search"
-        class="input search-input"
-        placeholder="Search city, education, occupation, caste..."
-      />
     </div>
   </section>
 
@@ -647,22 +685,432 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
       </div>
     </div>
   </div>
+
+  <!-- Interactive Filter Bottom Sheet -->
+  <div v-if="filtersOpen" class="modal-backdrop" @click.self="filtersOpen = false">
+    <div class="modal-sheet filter-sheet" role="dialog" aria-modal="true" aria-label="Filter biodatas">
+      <div class="modal-header" style="margin-bottom: 12px;">
+        <div>
+          <h2 class="modal-title">Filter biodatas</h2>
+          <div class="biodata-card__sub">{{ data?.total ?? 0 }} matching profiles</div>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Close filters" @click="filtersOpen = false">✕</button>
+      </div>
+
+      <div class="filter-sheet__body">
+        <!-- Gender -->
+        <div class="filter-group">
+          <div class="filter-group__label">Looking for</div>
+          <div class="sheet-seg">
+            <button
+              type="button"
+              class="sheet-seg__btn"
+              :class="{ 'sheet-seg__btn--active': filters.gender === '' }"
+              @click="filters.gender = ''"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="sheet-seg__btn"
+              :class="{ 'sheet-seg__btn--active': filters.gender === 'Female' }"
+              @click="filters.gender = 'Female'"
+            >
+              Brides (Female)
+            </button>
+            <button
+              type="button"
+              class="sheet-seg__btn"
+              :class="{ 'sheet-seg__btn--active': filters.gender === 'Male' }"
+              @click="filters.gender = 'Male'"
+            >
+              Grooms (Male)
+            </button>
+          </div>
+        </div>
+
+        <!-- Age Range Chips -->
+        <div class="filter-group">
+          <div class="filter-group__label">Age range</div>
+          <div class="sheet-chips">
+            <button
+              type="button"
+              class="sheet-chip"
+              :class="{ 'sheet-chip--active': filters.ageRange === '' }"
+              @click="filters.ageRange = ''"
+            >
+              Any age
+            </button>
+            <button
+              v-for="r in ageRanges"
+              :key="r.label"
+              type="button"
+              class="sheet-chip"
+              :class="{ 'sheet-chip--active': filters.ageRange === r.label }"
+              @click="filters.ageRange = filters.ageRange === r.label ? '' : r.label"
+            >
+              {{ r.label }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Religion Chips -->
+        <div class="filter-group">
+          <div class="filter-group__label">Religion</div>
+          <div class="sheet-chips">
+            <button
+              type="button"
+              class="sheet-chip"
+              :class="{ 'sheet-chip--active': filters.religion === '' }"
+              @click="filters.religion = ''"
+            >
+              All religions
+            </button>
+            <button
+              v-for="r in data?.facets.religions || []"
+              :key="r"
+              type="button"
+              class="sheet-chip"
+              :class="{ 'sheet-chip--active': filters.religion === r }"
+              @click="filters.religion = filters.religion === r ? '' : r"
+            >
+              {{ r }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Caste -->
+        <div class="filter-group">
+          <label class="filter-group__label" for="sheet-caste">Caste / Community</label>
+          <select id="sheet-caste" v-model="filters.caste" class="select sheet-select">
+            <option value="">All castes</option>
+            <option v-for="c in data?.facets.castes || []" :key="c" :value="c">{{ c }}</option>
+          </select>
+        </div>
+
+        <!-- Location cascading -->
+        <div class="filter-group">
+          <div class="filter-group__label">Location</div>
+          <div class="sheet-location-grid">
+            <select id="sheet-country" v-model="filters.country" class="select sheet-select" aria-label="Country">
+              <option value="">All countries</option>
+              <option v-for="c in data?.facets.countries || []" :key="c" :value="c">{{ c }}</option>
+            </select>
+
+            <select id="sheet-state" v-model="filters.state" class="select sheet-select" aria-label="State">
+              <option value="">All states</option>
+              <option v-for="s in data?.facets.states || []" :key="s" :value="s">{{ s }}</option>
+            </select>
+
+            <select id="sheet-city" v-model="filters.city" class="select sheet-select" aria-label="City">
+              <option value="">All cities</option>
+              <option v-for="c in data?.facets.cities || []" :key="c" :value="c">{{ c }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-sheet__footer">
+        <button
+          type="button"
+          class="btn btn--subtle btn--sm"
+          style="width: auto; padding: 0 16px;"
+          :disabled="!hasActiveFilters"
+          @click="clearFilters"
+        >
+          Reset
+        </button>
+        <button
+          id="btn-apply-filters"
+          type="button"
+          class="btn btn--primary btn--sm"
+          @click="filtersOpen = false"
+        >
+          Show {{ data?.total ?? 0 }} profiles
+        </button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.search-row {
-  margin-top: 10px;
+.filter-strip--compact {
+  padding: 10px 14px 10px;
+  background: rgba(251, 250, 246, 0.96);
+  backdrop-filter: blur(10px);
 }
 
-.search-input {
-  min-height: 40px;
-  padding: 8px 13px;
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.1);
+}
+
+.search-box__icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-box__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.search-box__input::placeholder {
+  color: #939b98;
+}
+
+.search-box__clear {
+  border: none;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.filters-trigger {
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.filters-trigger--active {
+  border-color: var(--brand-primary);
+  background: var(--bg-tint);
+  color: var(--brand-primary);
+}
+
+.filters-trigger__badge {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Single-line horizontally scrollable quick pills */
+.quick-rail {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1px;
+}
+
+.quick-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-pill {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.quick-pill--active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.quick-pill--selected {
+  background: var(--bg-tint);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.quick-pill--ghost {
+  background: var(--bg-subtle);
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.quick-pill__x {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.quick-rail__sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+.quick-clear {
+  border: none;
+  background: transparent;
+  color: var(--brand-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Filter Bottom Sheet */
+.filter-sheet {
+  padding-bottom: 16px;
+}
+
+.filter-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.filter-group__label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.sheet-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border-radius: 12px;
+}
+
+.sheet-seg__btn {
+  border: none;
+  background: transparent;
+  padding: 9px 6px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sheet-seg__btn--active {
+  background: var(--bg-surface);
+  color: var(--brand-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.sheet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sheet-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.25px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sheet-chip--active {
+  border-color: var(--brand-primary);
+  background: var(--bg-tint);
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.sheet-select {
+  min-height: 42px;
+  padding: 8px 12px;
   font-size: 0.9rem;
 }
 
-.clear-btn {
-  margin-left: auto;
-  font-size: 0.86rem;
+.sheet-location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 420px) {
+  .sheet-location-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.filter-sheet__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .browse-heading {
@@ -674,7 +1122,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 
 .browse-title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
 }
 
 .result-count {
