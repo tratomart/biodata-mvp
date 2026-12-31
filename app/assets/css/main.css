@@ -121,18 +121,28 @@ a:hover {
 
 .page-content {
   flex: 1;
-  padding: 20px 22px 28px;
+  padding: 14px 10px 24px;
   display: flex;
   flex-direction: column;
 }
 
 .page-content--with-nav {
-  padding-bottom: 92px;
+  padding-bottom: 88px;
 }
 
 /* Step Header & Progress */
 .step-header {
-  padding: 18px 22px 8px;
+  padding: 14px 14px 8px;
+}
+
+@media (min-width: 600px) {
+  .page-content {
+    padding: 20px 20px 28px;
+  }
+
+  .step-header {
+    padding: 18px 20px 8px;
+  }
 }
 
 .step-header__top {
@@ -714,16 +724,27 @@ a:hover {
 .biodata-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .biodata-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 16px;
+  border-radius: 14px;
+  padding: 14px;
   box-shadow: var(--shadow-card);
   transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (min-width: 600px) {
+  .biodata-list {
+    gap: 14px;
+  }
+
+  .biodata-card {
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
 }
 
 .biodata-card:hover {

@@ -835,7 +835,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 
 <style scoped>
 .filter-strip--compact {
-  padding: 10px 14px 10px;
+  padding: 10px 10px 9px;
   background: rgba(251, 250, 246, 0.96);
   backdrop-filter: blur(10px);
 }

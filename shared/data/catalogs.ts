@@ -225,6 +225,9 @@ export function formatIncomeDisplay(amount: number, countryName: string): string
     return 'Not specified'
   }
   if (country.currency === 'INR') {
+    if (amount < 10000) {
+      return `₹ ${amount.toLocaleString('en-IN')}`
+    }
     const lpa = amount / 100000
     const formatted = Number.isInteger(lpa) ? lpa.toString() : lpa.toFixed(1).replace(/\.0$/, '')
     return `₹ ${formatted} LPA`

@@ -640,7 +640,7 @@ const currentStepDetail = computed(
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 10px;
 }
 
 @media (min-width: 640px) {
