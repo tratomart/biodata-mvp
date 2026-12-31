@@ -147,7 +147,7 @@ async function handleVerify() {
 </script>
 
 <template>
-  <StepHeader :step="2" back-to="/" />
+  <StepHeader :step="1" :total-steps="3" back-to="/" />
 
   <main class="page-content">
     <h1 class="page-title">{{ t('verifyEmailTitle') }}</h1>

@@ -48,14 +48,14 @@ interface BrowseResponse {
 }
 
 const filters = reactive({
-  gender: '',
-  ageRange: '',
-  religion: '',
-  caste: '',
-  country: '',
-  state: '',
-  city: '',
-  search: ''
+  gender: String(route.query.gender || ''),
+  ageRange: String(route.query.ageRange || ''),
+  religion: String(route.query.religion || ''),
+  caste: String(route.query.caste || ''),
+  country: String(route.query.country || ''),
+  state: String(route.query.state || ''),
+  city: String(route.query.city || ''),
+  search: String(route.query.search || '')
 })
 
 const ageRanges = [

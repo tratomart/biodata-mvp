@@ -1,7 +1,7 @@
 type Messages = Record<string, string>
 
 const EN: Messages = {
-  stepOf: 'Step {step} of 4',
+  stepOf: 'Step {step} of {total}',
   chooseLanguage: 'Choose your language',
   chooseLanguageSub: 'भाषा चुनें · ਭਾਸ਼ਾ ਚੁਣੋ',
   otherLanguages: 'Other',
@@ -10,6 +10,33 @@ const EN: Messages = {
   continue: 'Continue',
   alreadyRegistered: 'Already have a biodata? Log in',
   previewFirst: 'Preview biodatas first',
+
+  // Interactive Homepage
+  heroTitle: 'Simple, private matrimonial biodata — without subscriptions.',
+  heroSub:
+    'Create your biodata on one clean page, pay once, and browse verified families across India and abroad with clear filters and built-in phone privacy.',
+  heroPrimaryCta: 'Add your biodata',
+  heroSecondaryCta: 'Browse directory',
+  heroLogin: 'Log in',
+  statActiveLabel: 'Active biodatas',
+  statOnceLabel: 'One-time fee',
+  statQuotaLabel: 'Daily contact cap',
+  finderTitle: 'Try live filters',
+  finderMatching: '{count} matching',
+  finderAll: 'All',
+  finderBrides: 'Brides',
+  finderGrooms: 'Grooms',
+  finderReligion: 'All religions',
+  finderState: 'All locations',
+  finderOpenAll: 'View all {count} matching biodatas',
+  finderEmpty: 'No profiles match this combination yet.',
+  privacySectionTitle: 'You decide how families contact you',
+  privacySectionSub:
+    'Toggle between the two privacy modes below to see how your biodata card appears to other verified members.',
+  howItWorksTitle: 'Live in 3 simple steps',
+  howItWorksSub: 'No endless questionnaires, no noisy feeds, no surprise renewal charges.',
+  pricingHeadline: 'One fair payment. Zero recurring traps.',
+  pricingSub: 'List your biodata, browse everyone with filters, and edit or pause your listing whenever you want.',
 
   verifyEmailTitle: 'Verify your Email',
   verifyEmailSub: 'We will send a 6-digit code to your email to sign you in.',
@@ -90,7 +117,7 @@ const EN: Messages = {
 }
 
 const HI: Messages = {
-  stepOf: 'चरण {step} / 4',
+  stepOf: 'चरण {step} / {total}',
   chooseLanguage: 'अपनी भाषा चुनें',
   chooseLanguageSub: 'Choose your language · ਭਾਸ਼ਾ ਚੁਣੋ',
   otherLanguages: 'अन्य भाषाएँ',
@@ -99,6 +126,32 @@ const HI: Messages = {
   continue: 'आगे बढ़ें',
   alreadyRegistered: 'पहले से बायोडाटा है? लॉग इन करें',
   previewFirst: 'पहले बायोडाटा देखें',
+
+  heroTitle: 'सरल और सुरक्षित वैवाहिक बायोडाटा — बिना किसी सब्सक्रिप्शन के।',
+  heroSub:
+    'एक ही साफ पेज पर अपना बायोडाटा बनाएं, केवल एक बार भुगतान करें, और भारत व विदेश के परिवारों के बायोडाटा स्पष्ट फ़िल्टर और फोन गोपनीयता के साथ देखें।',
+  heroPrimaryCta: 'अपना बायोडाटा जोड़ें',
+  heroSecondaryCta: 'बायोडाटा देखें',
+  heroLogin: 'लॉग इन',
+  statActiveLabel: 'सक्रिय बायोडाटा',
+  statOnceLabel: 'एक बार शुल्क',
+  statQuotaLabel: 'दैनिक संपर्क सीमा',
+  finderTitle: 'लाइव फ़िल्टर आज़माएं',
+  finderMatching: '{count} प्रोफ़ाइल',
+  finderAll: 'सभी',
+  finderBrides: 'वधू',
+  finderGrooms: 'वर',
+  finderReligion: 'सभी धर्म',
+  finderState: 'सभी राज्य',
+  finderOpenAll: 'सभी {count} बायोडाटा देखें',
+  finderEmpty: 'इस चयन के लिए अभी कोई प्रोफ़ाइल नहीं मिली।',
+  privacySectionTitle: 'तय करें कि परिवार आपसे कैसे संपर्क करें',
+  privacySectionSub:
+    'नीचे दिए गए दोनों गोपनीयता विकल्पों पर क्लिक करके देखें कि आपका कार्ड अन्य सदस्यों को कैसा दिखाई देगा।',
+  howItWorksTitle: 'केवल 3 आसान चरणों में शुरू करें',
+  howItWorksSub: 'न कोई लंबा फॉर्म, न बार-बार कॉल, न कोई मासिक सब्सक्रिप्शन।',
+  pricingHeadline: 'एक बार का उचित शुल्क। कोई छिपा सब्सक्रिप्शन नहीं।',
+  pricingSub: 'अपना बायोडाटा जोड़ें, सभी बायोडाटा देखें, और जब चाहें संपादित या बंद करें।',
 
   verifyEmailTitle: 'अपना ईमेल सत्यापित करें',
   verifyEmailSub: 'लॉग इन करने के लिए हम आपके ईमेल पर 6 अंकों का कोड भेजेंगे।',
@@ -179,7 +232,7 @@ const HI: Messages = {
 }
 
 const PA: Messages = {
-  stepOf: 'ਕਦਮ {step} / 4',
+  stepOf: 'ਕਦਮ {step} / {total}',
   chooseLanguage: 'ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ',
   chooseLanguageSub: 'Choose your language · भाषा चुनें',
   otherLanguages: 'ਹੋਰ ਭਾਸ਼ਾਵਾਂ',
@@ -188,6 +241,32 @@ const PA: Messages = {
   continue: 'ਅੱਗੇ ਵਧੋ',
   alreadyRegistered: 'ਪਹਿਲਾਂ ਹੀ ਬਾਇਓਡਾਟਾ ਹੈ? ਲੌਗ ਇਨ ਕਰੋ',
   previewFirst: 'ਪਹਿਲਾਂ ਬਾਇਓਡਾਟਾ ਦੇਖੋ',
+
+  heroTitle: 'ਸਰਲ ਅਤੇ ਸੁਰੱਖਿਅਤ ਵਿਆਹੁਤਾ ਬਾਇਓਡਾਟਾ — ਬਿਨਾਂ ਕਿਸੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੇ।',
+  heroSub:
+    'ਇੱਕ ਸਾਫ਼ ਪੰਨੇ ਤੇ ਆਪਣਾ ਬਾਇਓਡਾਟਾ ਬਣਾਓ, ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਕਰੋ, ਅਤੇ ਭਾਰਤ ਤੇ ਵਿਦੇਸ਼ ਦੇ ਪਰਿਵਾਰਾਂ ਦੇ ਬਾਇਓਡਾਟਾ ਸਪੱਸ਼ਟ ਫ਼ਿਲਟਰਾਂ ਅਤੇ ਫ਼ੋਨ ਗੋਪਨੀਯਤਾ ਨਾਲ ਦੇਖੋ।',
+  heroPrimaryCta: 'ਆਪਣਾ ਬਾਇਓਡਾਟਾ ਜੋੜੋ',
+  heroSecondaryCta: 'ਬਾਇਓਡਾਟਾ ਦੇਖੋ',
+  heroLogin: 'ਲੌਗ ਇਨ',
+  statActiveLabel: 'ਸਰਗਰਮ ਬਾਇਓਡਾਟਾ',
+  statOnceLabel: 'ਇੱਕ ਵਾਰ ਫ਼ੀਸ',
+  statQuotaLabel: 'ਰੋਜ਼ਾਨਾ ਸੰਪਰਕ ਸੀਮਾ',
+  finderTitle: 'ਲਾਈਵ ਫ਼ਿਲਟਰ ਅਜ਼ਮਾਓ',
+  finderMatching: '{count} ਪ੍ਰੋਫ਼ਾਈਲ',
+  finderAll: 'ਸਾਰੇ',
+  finderBrides: 'ਲੜਕੀ',
+  finderGrooms: 'ਲੜਕਾ',
+  finderReligion: 'ਸਾਰੇ ਧਰਮ',
+  finderState: 'ਸਾਰੇ ਰਾਜ',
+  finderOpenAll: 'ਸਾਰੇ {count} ਬਾਇਓਡਾਟਾ ਦੇਖੋ',
+  finderEmpty: 'ਇਸ ਚੋਣ ਲਈ ਅਜੇ ਕੋਈ ਪ੍ਰੋਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ।',
+  privacySectionTitle: 'ਤੁਸੀਂ ਤੈਅ ਕਰੋ ਕਿ ਪਰਿਵਾਰ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰਨ',
+  privacySectionSub:
+    'ਹੇਠਾਂ ਦਿੱਤੇ ਦੋਵਾਂ ਗੋਪਨੀਯਤਾ ਵਿਕਲਪਾਂ ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਦੇਖੋ ਕਿ ਤੁਹਾਡਾ ਕਾਰਡ ਹੋਰ ਮੈਂਬਰਾਂ ਨੂੰ ਕਿਵੇਂ ਦਿਖੇਗਾ।',
+  howItWorksTitle: 'ਸਿਰਫ਼ 3 ਸੌਖੇ ਕਦਮਾਂ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰੋ',
+  howItWorksSub: 'ਨਾ ਕੋਈ ਲੰਮਾ ਫਾਰਮ, ਨਾ ਬੇਲੋੜੀਆਂ ਕਾਲਾਂ, ਨਾ ਮਹੀਨਾਵਾਰ ਸਬਸਕ੍ਰਿਪਸ਼ਨ।',
+  pricingHeadline: 'ਇੱਕ ਵਾਰ ਦਾ ਸਹੀ ਭੁਗਤਾਨ। ਕੋਈ ਲੁਕਿਆ ਚਾਰਜ ਨਹੀਂ।',
+  pricingSub: 'ਆਪਣਾ ਬਾਇਓਡਾਟਾ ਸ਼ਾਮਲ ਕਰੋ, ਸਾਰੇ ਬਾਇਓਡਾਟਾ ਦੇਖੋ, ਅਤੇ ਜਦੋਂ ਚਾਹੋ ਬਦਲੋ ਜਾਂ ਰੋਕੋ।',
 
   verifyEmailTitle: 'ਆਪਣਾ ਈਮੇਲ ਤਸਦੀਕ ਕਰੋ',
   verifyEmailSub: 'ਅਸੀਂ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਤੁਹਾਡੇ ਈਮੇਲ ਤੇ 6-ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਾਂਗੇ।',

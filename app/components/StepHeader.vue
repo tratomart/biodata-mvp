@@ -1,9 +1,15 @@
 <script setup lang="ts">
-defineProps<{
-  step: number
-  backTo?: string
-  showBrand?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    step: number
+    totalSteps?: number
+    backTo?: string
+    showBrand?: boolean
+  }>(),
+  {
+    totalSteps: 3
+  }
+)
 
 const { t } = useI18n()
 const router = useRouter()
@@ -20,7 +26,7 @@ function goBack(backTo?: string) {
 <template>
   <header class="step-header">
     <div class="step-header__top">
-      <div v-if="showBrand" class="brand-lockup">
+      <NuxtLink v-if="showBrand" to="/" class="brand-lockup" style="text-decoration: none;">
         <span class="brand-badge" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2.5" />
@@ -30,7 +36,7 @@ function goBack(backTo?: string) {
           </svg>
         </span>
         <span>BioData</span>
-      </div>
+      </NuxtLink>
       <button
         v-else
         type="button"
@@ -43,15 +49,22 @@ function goBack(backTo?: string) {
         </svg>
       </button>
 
-      <span class="step-label">{{ t('stepOf', { step }) }}</span>
+      <span class="step-label">{{ t('stepOf', { step: props.step, total: props.totalSteps }) }}</span>
     </div>
 
-    <div class="progress-bars" role="progressbar" :aria-valuenow="step" aria-valuemin="1" aria-valuemax="4">
+    <div
+      class="progress-bars"
+      :style="{ gridTemplateColumns: `repeat(${props.totalSteps}, 1fr)` }"
+      role="progressbar"
+      :aria-valuenow="props.step"
+      aria-valuemin="1"
+      :aria-valuemax="props.totalSteps"
+    >
       <span
-        v-for="i in 4"
+        v-for="i in props.totalSteps"
         :key="i"
         class="progress-bar"
-        :class="{ 'progress-bar--active': i <= step }"
+        :class="{ 'progress-bar--active': i <= props.step }"
       />
     </div>
   </header>

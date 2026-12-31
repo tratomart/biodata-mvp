@@ -108,7 +108,8 @@ async function handleSave() {
 
 <template>
   <StepHeader
-    :step="3"
+    :step="2"
+    :total-steps="3"
     :back-to="isEditingExisting ? '/me' : '/verify'"
   />
 

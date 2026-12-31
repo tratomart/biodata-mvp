@@ -116,7 +116,7 @@ async function handlePay() {
 </script>
 
 <template>
-  <StepHeader :step="4" back-to="/biodata" />
+  <StepHeader :step="3" :total-steps="3" back-to="/biodata" />
 
   <main class="page-content">
     <h1 class="page-title">{{ t('payTitle') }}</h1>
