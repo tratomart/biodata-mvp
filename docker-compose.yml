@@ -13,6 +13,8 @@ services:
       DATABASE_PATH: /app/data/biodata.db
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       SESSION_SECRET: ${SESSION_SECRET:-change-this-to-a-long-random-string}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@biodata.app}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
       LISTING_PRICE_INR: ${LISTING_PRICE_INR:-499}
       DAILY_CONTACT_LIMIT: ${DAILY_CONTACT_LIMIT:-15}
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}

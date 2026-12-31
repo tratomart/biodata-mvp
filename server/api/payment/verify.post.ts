@@ -6,6 +6,7 @@ import { getDb } from '../../utils/db'
 const schema = z.object({
   mode: z.enum(['razorpay', 'demo']),
   orderId: z.string().min(1),
+  planId: z.string().nullable().optional(),
   method: z.enum(['upi', 'card', 'netbanking']).default('upi'),
   razorpayPaymentId: z.string().optional(),
   razorpaySignature: z.string().optional()
@@ -49,8 +50,8 @@ export default defineEventHandler(async (event) => {
   const now = new Date().toISOString()
 
   db.prepare(
-    'UPDATE users SET paid = 1, payment_id = ?, payment_method = ?, paid_at = ? WHERE id = ?'
-  ).run(paymentId, parsed.data.method, now, user.id)
+    'UPDATE users SET paid = 1, payment_id = ?, payment_method = ?, paid_at = ?, plan_id = ? WHERE id = ?'
+  ).run(paymentId, parsed.data.method, now, parsed.data.planId || null, user.id)
 
   db.prepare('UPDATE biodatas SET is_active = 1, updated_at = ? WHERE user_id = ?').run(now, user.id)
 
@@ -58,6 +59,7 @@ export default defineEventHandler(async (event) => {
     ok: true,
     paid: true,
     paymentId,
+    planId: parsed.data.planId || null,
     paidAt: now
   }
 })

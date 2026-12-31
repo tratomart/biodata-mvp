@@ -18,12 +18,14 @@ useHead({
 
 const { locale, setLocale, t } = useI18n()
 const { me, fetchMe } = useAuth()
+const { data: pubConfig } = await usePublicConfig()
 const config = useRuntimeConfig()
 const router = useRouter()
 
 await fetchMe()
 
-const price = computed(() => config.public.listingPriceInr || 499)
+const price = computed(() => pubConfig.value?.defaultPlanPriceInr ?? config.public.listingPriceInr ?? 499)
+const announcement = computed(() => pubConfig.value?.settings.announcementBanner || '')
 
 // Language controls right in the header (no blocking Step 1 wall)
 const primaryLangs = LANGUAGES.filter((l) => l.primary)
@@ -148,6 +150,10 @@ const currentStepDetail = computed(
 </script>
 
 <template>
+  <div v-if="announcement" class="announcement-bar">
+    <div class="site-container">{{ announcement }}</div>
+  </div>
+
   <!-- Top Sticky Header with inline Language Switcher -->
   <header class="site-header">
     <div class="site-container site-header__inner">
@@ -577,6 +583,7 @@ const currentStepDetail = computed(
         <NuxtLink to="/browse">{{ t('navBrowse') }}</NuxtLink>
         <NuxtLink to="/verify">{{ t('heroLogin') }}</NuxtLink>
         <NuxtLink to="/me">{{ t('navMyBiodata') }}</NuxtLink>
+        <NuxtLink to="/admin">Admin</NuxtLink>
       </div>
     </div>
   </footer>
@@ -636,6 +643,15 @@ const currentStepDetail = computed(
 </template>
 
 <style scoped>
+.announcement-bar {
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 12px;
+}
+
 .site-container {
   width: 100%;
   max-width: 1080px;

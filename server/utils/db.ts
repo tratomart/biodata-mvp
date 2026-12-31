@@ -2,7 +2,12 @@ import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { randomUUID } from 'node:crypto'
-import { formatIncomeDisplay } from '../../shared/data/catalogs'
+import {
+  CASTES_BY_RELIGION,
+  COUNTRIES,
+  RELIGIONS,
+  formatIncomeDisplay
+} from '../../shared/data/catalogs'
 
 let dbInstance: DatabaseSync | null = null
 
@@ -18,6 +23,7 @@ export function getDb(): DatabaseSync {
   db.exec('PRAGMA foreign_keys = ON;')
 
   initSchema(db)
+  seedReferenceTables(db)
 
   if (config.seedDemoData) {
     seedIfEmpty(db)
@@ -25,6 +31,13 @@ export function getDb(): DatabaseSync {
 
   dbInstance = db
   return db
+}
+
+function ensureColumn(db: DatabaseSync, table: string, column: string, definition: string) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>
+  if (!cols.some((c) => c.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition};`)
+  }
 }
 
 function initSchema(db: DatabaseSync) {
@@ -37,6 +50,7 @@ function initSchema(db: DatabaseSync) {
       payment_id TEXT,
       payment_method TEXT,
       paid_at TEXT,
+      plan_id TEXT,
       created_at TEXT NOT NULL
     );
 
@@ -58,6 +72,79 @@ function initSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+    CREATE TABLE IF NOT EXISTS admin_sessions (
+      token TEXT PRIMARY KEY,
+      email TEXT NOT NULL,
+      expires_at INTEGER NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS app_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS plans (
+      id TEXT PRIMARY KEY,
+      code TEXT UNIQUE NOT NULL,
+      name TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      price_inr INTEGER NOT NULL,
+      duration_days INTEGER NOT NULL DEFAULT 0,
+      daily_contact_limit INTEGER NOT NULL DEFAULT 15,
+      features_json TEXT NOT NULL DEFAULT '[]',
+      is_active INTEGER NOT NULL DEFAULT 1,
+      is_default INTEGER NOT NULL DEFAULT 0,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS religions (
+      id TEXT PRIMARY KEY,
+      name TEXT UNIQUE NOT NULL,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_active INTEGER NOT NULL DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS castes (
+      id TEXT PRIMARY KEY,
+      religion_id TEXT NOT NULL REFERENCES religions(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      UNIQUE (religion_id, name)
+    );
+    CREATE INDEX IF NOT EXISTS idx_castes_religion ON castes(religion_id);
+
+    CREATE TABLE IF NOT EXISTS countries (
+      id TEXT PRIMARY KEY,
+      name TEXT UNIQUE NOT NULL,
+      dial_code TEXT NOT NULL DEFAULT '+91',
+      currency TEXT NOT NULL DEFAULT 'INR',
+      currency_symbol TEXT NOT NULL DEFAULT '₹',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_active INTEGER NOT NULL DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS states (
+      id TEXT PRIMARY KEY,
+      country_id TEXT NOT NULL REFERENCES countries(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      UNIQUE (country_id, name)
+    );
+    CREATE INDEX IF NOT EXISTS idx_states_country ON states(country_id);
+
+    CREATE TABLE IF NOT EXISTS cities (
+      id TEXT PRIMARY KEY,
+      state_id TEXT NOT NULL REFERENCES states(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      UNIQUE (state_id, name)
+    );
+    CREATE INDEX IF NOT EXISTS idx_cities_state ON cities(state_id);
 
     CREATE TABLE IF NOT EXISTS biodatas (
       id TEXT PRIMARY KEY,
@@ -126,6 +213,162 @@ function initSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL
     );
   `)
+
+  // Safe migration for existing databases deployed before admin plans
+  ensureColumn(db, 'users', 'plan_id', 'TEXT')
+}
+
+function seedReferenceTables(db: DatabaseSync) {
+  const config = useRuntimeConfig()
+  const now = new Date().toISOString()
+
+  // 1. Seed default app_settings
+  const defaultSettings: Record<string, string> = {
+    app_name: 'BioData',
+    support_email: 'support@biodata.app',
+    support_whatsapp: '',
+    daily_contact_limit: String(config.dailyContactLimit || 15),
+    default_language: 'en',
+    announcement_banner: '',
+    maintenance_mode: 'false'
+  }
+  const insertSetting = db.prepare(
+    'INSERT OR IGNORE INTO app_settings (key, value, updated_at) VALUES (?, ?, ?)'
+  )
+  for (const [k, v] of Object.entries(defaultSettings)) {
+    insertSetting.run(k, v, now)
+  }
+
+  // 2. Seed default plans if empty
+  const planCount = (db.prepare('SELECT COUNT(*) as count FROM plans').get() as { count: number }).count
+  if (planCount === 0) {
+    const basePrice = Number(config.listingPriceInr || 499)
+    const baseLimit = Number(config.dailyContactLimit || 15)
+    const insertPlan = db.prepare(`
+      INSERT INTO plans (
+        id, code, name, description, price_inr, duration_days, daily_contact_limit,
+        features_json, is_active, is_default, sort_order, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `)
+
+    insertPlan.run(
+      randomUUID(),
+      'standard-listing',
+      'Biodata Listing',
+      'One payment, and you can browse every biodata.',
+      basePrice,
+      0,
+      baseLimit,
+      JSON.stringify([
+        'Your biodata is visible to others',
+        'Browse all biodata with filters',
+        'Edit or pause your biodata any time'
+      ]),
+      1,
+      1,
+      1,
+      now,
+      now
+    )
+
+    insertPlan.run(
+      randomUUID(),
+      'family-plus',
+      'Family Priority',
+      'Higher daily contact quota for active families.',
+      Math.max(basePrice * 2 - 99, 899),
+      0,
+      40,
+      JSON.stringify([
+        'Everything in Biodata Listing',
+        'Up to 40 contact views per day',
+        'Priority listing placement in search'
+      ]),
+      0,
+      0,
+      2,
+      now,
+      now
+    )
+  }
+
+  // 3. Seed religions & castes if empty
+  const religionCount = (db.prepare('SELECT COUNT(*) as count FROM religions').get() as { count: number }).count
+  if (religionCount === 0) {
+    const insertReligion = db.prepare(
+      'INSERT INTO religions (id, name, sort_order, is_active) VALUES (?, ?, ?, 1)'
+    )
+    const insertCaste = db.prepare(
+      'INSERT OR IGNORE INTO castes (id, religion_id, name, is_active) VALUES (?, ?, ?, 1)'
+    )
+
+    RELIGIONS.forEach((relName, idx) => {
+      const relId = randomUUID()
+      insertReligion.run(relId, relName, idx + 1)
+      const castes = CASTES_BY_RELIGION[relName] || []
+      for (const casteName of castes) {
+        insertCaste.run(randomUUID(), relId, casteName)
+      }
+    })
+  }
+
+  // 4. Seed countries, states & cities if empty
+  const countryCount = (db.prepare('SELECT COUNT(*) as count FROM countries').get() as { count: number }).count
+  if (countryCount === 0) {
+    const insertCountry = db.prepare(
+      'INSERT INTO countries (id, name, dial_code, currency, currency_symbol, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, 1)'
+    )
+    const insertState = db.prepare(
+      'INSERT OR IGNORE INTO states (id, country_id, name, is_active) VALUES (?, ?, ?, 1)'
+    )
+    const insertCity = db.prepare(
+      'INSERT OR IGNORE INTO cities (id, state_id, name, is_active) VALUES (?, ?, ?, 1)'
+    )
+
+    COUNTRIES.forEach((c, idx) => {
+      const countryId = randomUUID()
+      insertCountry.run(countryId, c.name, c.dialCode, c.currency, c.currencySymbol, idx + 1)
+      for (const [stateName, cities] of Object.entries(c.states)) {
+        const stateId = randomUUID()
+        insertState.run(stateId, countryId, stateName)
+        for (const cityName of cities) {
+          insertCity.run(randomUUID(), stateId, cityName)
+        }
+      }
+    })
+  }
+}
+
+export function getSettingsMap(): Record<string, string> {
+  const db = getDb()
+  const rows = db.prepare('SELECT key, value FROM app_settings').all() as Array<{
+    key: string
+    value: string
+  }>
+  const map: Record<string, string> = {}
+  for (const r of rows) map[r.key] = r.value
+  return map
+}
+
+export function getEffectiveDailyContactLimit(userId?: string): number {
+  const db = getDb()
+  const settings = getSettingsMap()
+  let limit = Number(settings.daily_contact_limit || useRuntimeConfig().dailyContactLimit || 15)
+
+  if (userId) {
+    const row = db
+      .prepare(
+        `SELECT p.daily_contact_limit
+         FROM users u
+         JOIN plans p ON p.id = u.plan_id
+         WHERE u.id = ?`
+      )
+      .get(userId) as { daily_contact_limit: number } | undefined
+    if (row?.daily_contact_limit && row.daily_contact_limit > 0) {
+      limit = row.daily_contact_limit
+    }
+  }
+  return limit
 }
 
 interface SeedProfile {

@@ -1,10 +1,9 @@
 import { getAuthUser } from '../../utils/auth'
-import { getDb } from '../../utils/db'
+import { getDb, getEffectiveDailyContactLimit } from '../../utils/db'
 import { calculateAge, getInitials } from '../../../shared/data/catalogs'
 
 export default defineEventHandler((event) => {
   const db = getDb()
-  const config = useRuntimeConfig()
   const totalActive = (
     db.prepare('SELECT COUNT(*) as count FROM biodatas WHERE is_active = 1').get() as { count: number }
   ).count
@@ -18,7 +17,7 @@ export default defineEventHandler((event) => {
       stats: {
         totalActive,
         dailyViewsUsed: 0,
-        dailyViewsLimit: Number(config.dailyContactLimit || 15),
+        dailyViewsLimit: getEffectiveDailyContactLimit(),
         pendingIncomingRequests: 0
       }
     }
@@ -34,6 +33,7 @@ export default defineEventHandler((event) => {
       .prepare('SELECT COUNT(*) as count FROM contact_views WHERE viewer_user_id = ? AND viewed_date = ?')
       .get(user.id, today) as { count: number }
   ).count
+  const dailyViewsLimit = getEffectiveDailyContactLimit(user.id)
 
   let pendingIncomingRequests = 0
   if (biodata) {
@@ -81,7 +81,7 @@ export default defineEventHandler((event) => {
     stats: {
       totalActive,
       dailyViewsUsed,
-      dailyViewsLimit: Number(config.dailyContactLimit || 15),
+      dailyViewsLimit,
       pendingIncomingRequests
     }
   }

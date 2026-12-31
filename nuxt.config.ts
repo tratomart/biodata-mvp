@@ -41,6 +41,8 @@ export default defineNuxtConfig({
     smtpFrom: process.env.SMTP_FROM || 'BioData <no-reply@biodata.local>',
     razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
     razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
+    adminEmail: process.env.ADMIN_EMAIL || 'admin@biodata.app',
+    adminPassword: process.env.ADMIN_PASSWORD || 'admin1234',
     public: {
       appName: 'BioData',
       listingPriceInr: Number(process.env.LISTING_PRICE_INR || 499),

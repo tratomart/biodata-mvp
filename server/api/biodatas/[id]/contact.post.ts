@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { requireAuthUser } from '../../../utils/auth'
-import { getDb } from '../../../utils/db'
+import { getDb, getEffectiveDailyContactLimit } from '../../../utils/db'
 
 export default defineEventHandler(async (event) => {
   const user = requireAuthUser(event)
@@ -17,8 +17,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const db = getDb()
-  const config = useRuntimeConfig()
-  const dailyLimit = Number(config.dailyContactLimit || 15)
+  const dailyLimit = getEffectiveDailyContactLimit(user.id)
 
   const target = db
     .prepare('SELECT * FROM biodatas WHERE id = ? AND is_active = 1')

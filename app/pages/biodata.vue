@@ -13,6 +13,7 @@ useHead({ title: 'Your biodata — BioData' })
 
 const { t } = useI18n()
 const { me, fetchMe } = useAuth()
+const { data: pubConfig } = await usePublicConfig()
 const router = useRouter()
 const route = useRoute()
 
@@ -25,6 +26,15 @@ if (!me.value?.authenticated) {
 const isEditingExisting = computed(() => Boolean(me.value?.biodata) && route.query.edit === '1')
 const existing = me.value?.biodata
 
+const liveCountries = computed(() =>
+  pubConfig.value?.countries?.length ? pubConfig.value.countries : COUNTRIES
+)
+const liveReligions = computed(() =>
+  pubConfig.value?.religions?.length
+    ? pubConfig.value.religions
+    : RELIGIONS.map((r) => ({ id: r, name: r, castes: CASTES_BY_RELIGION[r] || [] }))
+)
+
 const form = reactive({
   firstName: existing?.firstName || '',
   surname: existing?.surname || '',
@@ -35,30 +45,35 @@ const form = reactive({
   managedBy: existing?.managedBy || 'Parents',
   religion: existing?.religion || '',
   caste: existing?.caste || '',
-  country: existing?.country || 'India',
+  country: existing?.country || liveCountries.value[0]?.name || 'India',
   state: existing?.state || '',
   city: existing?.city || '',
   education: existing?.education || '',
   occupation: existing?.occupation || '',
   incomeAmount: existing?.incomeAmount ? String(existing.incomeAmount) : '',
   preference: existing?.preference || '',
-  phoneCode: existing?.phoneCode || '+91',
+  phoneCode: existing?.phoneCode || liveCountries.value[0]?.dialCode || '+91',
   phone: existing?.phone || '',
   contactEmail: existing?.contactEmail || me.value?.user?.email || '',
   contactPrivacy: (existing?.contactPrivacy || 'direct') as 'direct' | 'request'
 })
 
-const selectedCountryInfo = computed(() => getCountryInfo(form.country))
-const availableStates = computed(() => Object.keys(selectedCountryInfo.value.states))
-const availableCities = computed(() => selectedCountryInfo.value.states[form.state] || [])
-const suggestedCastes = computed(() => CASTES_BY_RELIGION[form.religion] || [])
+const selectedCountryInfo = computed(
+  () => liveCountries.value.find((c) => c.name === form.country) ?? liveCountries.value[0] ?? getCountryInfo('India')
+)
+const availableStates = computed(() => Object.keys(selectedCountryInfo.value.states || {}))
+const availableCities = computed(() => selectedCountryInfo.value.states?.[form.state] || [])
+const suggestedCastes = computed(() => {
+  const found = liveReligions.value.find((r) => r.name === form.religion)
+  return found?.castes || CASTES_BY_RELIGION[form.religion] || []
+})
 
 watch(
   () => form.country,
   (newCountry) => {
-    const info = getCountryInfo(newCountry)
+    const info = liveCountries.value.find((c) => c.name === newCountry) ?? getCountryInfo(newCountry)
     form.phoneCode = info.dialCode
-    if (!Object.keys(info.states).includes(form.state)) {
+    if (!Object.keys(info.states || {}).includes(form.state)) {
       form.state = ''
       form.city = ''
     }
@@ -68,7 +83,7 @@ watch(
 watch(
   () => form.state,
   (newState) => {
-    const cities = selectedCountryInfo.value.states[newState] || []
+    const cities = selectedCountryInfo.value.states?.[newState] || []
     if (cities.length && !cities.includes(form.city)) {
       form.city = ''
     }
@@ -217,7 +232,7 @@ async function handleSave() {
         <label class="field__label" for="bd-religion">{{ t('religion') }}</label>
         <select id="bd-religion" v-model="form.religion" class="select" required>
           <option value="" disabled>{{ t('selectReligion') }}</option>
-          <option v-for="r in RELIGIONS" :key="r" :value="r">{{ r }}</option>
+          <option v-for="r in liveReligions" :key="r.name" :value="r.name">{{ r.name }}</option>
         </select>
       </div>
 
@@ -245,7 +260,7 @@ async function handleSave() {
         <div class="field">
           <label class="field__label" for="bd-country">{{ t('country') }}</label>
           <select id="bd-country" v-model="form.country" class="select" required>
-            <option v-for="c in COUNTRIES" :key="c.name" :value="c.name">{{ c.name }}</option>
+            <option v-for="c in liveCountries" :key="c.name" :value="c.name">{{ c.name }}</option>
           </select>
         </div>
 
