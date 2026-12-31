@@ -1,0 +1,30 @@
+services:
+  biodata:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_PATH: /app/data/biodata.db
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      SESSION_SECRET: ${SESSION_SECRET:-change-this-to-a-long-random-string}
+      LISTING_PRICE_INR: ${LISTING_PRICE_INR:-499}
+      DAILY_CONTACT_LIMIT: ${DAILY_CONTACT_LIMIT:-15}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-BioData <no-reply@biodata.app>}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+    volumes:
+      - biodata_data:/app/data
+
+volumes:
+  biodata_data:
