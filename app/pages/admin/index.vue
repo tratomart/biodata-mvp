@@ -42,9 +42,10 @@ const loginForm = reactive({
 })
 const loggingIn = ref(false)
 
+const requestFetch = useRequestFetch()
+
 async function loadAdminMe() {
-  const headers = import.meta.server ? useRequestHeaders(['cookie']) : undefined
-  adminMe.value = await $fetch('/api/admin/me', { headers })
+  adminMe.value = await requestFetch('/api/admin/me')
 }
 
 await loadAdminMe()
@@ -70,16 +71,16 @@ const selectedCountryId = ref('')
 const selectedStateId = ref('')
 
 async function loadOverview() {
-  overview.value = await $fetch('/api/admin/overview')
+  overview.value = await requestFetch('/api/admin/overview')
 }
 
 async function loadPlans() {
-  const res = await $fetch<{ items: any[] }>('/api/admin/plans')
+  const res = await requestFetch<{ items: any[] }>('/api/admin/plans')
   plans.value = res.items
 }
 
 async function loadReligions() {
-  const res = await $fetch<{ items: any[] }>('/api/admin/religions')
+  const res = await requestFetch<{ items: any[] }>('/api/admin/religions')
   religions.value = res.items
   if (!selectedReligionId.value || !res.items.some((r) => r.id === selectedReligionId.value)) {
     selectedReligionId.value = res.items[0]?.id || ''
@@ -87,7 +88,7 @@ async function loadReligions() {
 }
 
 async function loadLocations() {
-  const res = await $fetch<{ items: any[] }>('/api/admin/locations')
+  const res = await requestFetch<{ items: any[] }>('/api/admin/locations')
   locations.value = res.items
   if (!selectedCountryId.value || !res.items.some((c) => c.id === selectedCountryId.value)) {
     selectedCountryId.value = res.items[0]?.id || ''
@@ -100,11 +101,11 @@ async function loadLocations() {
 }
 
 async function loadBiodatas() {
-  biodatasData.value = await $fetch('/api/admin/biodatas')
+  biodatasData.value = await requestFetch('/api/admin/biodatas')
 }
 
 async function loadSettings() {
-  const res = await $fetch<typeof settingsForm>('/api/admin/settings')
+  const res = await requestFetch<typeof settingsForm>('/api/admin/settings')
   Object.assign(settingsForm, res)
 }
 
@@ -120,7 +121,15 @@ async function loadAllAdminData() {
 }
 
 if (adminMe.value.authenticated) {
-  await loadAllAdminData()
+  try {
+    await loadAllAdminData()
+  } catch (err: any) {
+    if (err?.statusCode === 401 || err?.response?.status === 401) {
+      adminMe.value.authenticated = false
+    } else {
+      throw err
+    }
+  }
 }
 
 async function handleLogin() {
