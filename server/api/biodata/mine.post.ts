@@ -26,8 +26,7 @@ const schema = z.object({
     .string()
     .trim()
     .regex(/^[\d\s\-()]{7,18}$/, 'Enter a valid mobile number'),
-  contactEmail: z.string().trim().email('Enter a valid contact email'),
-  contactPrivacy: z.enum(['direct', 'request']).default('direct')
+  contactEmail: z.string().trim().email('Enter a valid contact email')
 })
 
 export default defineEventHandler(async (event) => {
@@ -91,7 +90,7 @@ export default defineEventHandler(async (event) => {
       data.phoneCode,
       cleanedPhone,
       data.contactEmail.toLowerCase(),
-      data.contactPrivacy,
+      'direct',
       now,
       existing.id
     )
@@ -135,7 +134,7 @@ export default defineEventHandler(async (event) => {
     data.phoneCode,
     cleanedPhone,
     data.contactEmail.toLowerCase(),
-    data.contactPrivacy,
+    'direct',
     now,
     now
   )

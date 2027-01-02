@@ -1,9 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
 const { t } = useI18n()
-const { me } = useAuth()
-
-const pendingCount = computed(() => me.value?.stats.pendingIncomingRequests || 0)
 </script>
 
 <template>
@@ -27,7 +24,6 @@ const pendingCount = computed(() => me.value?.stats.pendingIncomingRequests || 0
       class="bottom-nav__item"
       :class="{ 'bottom-nav__item--active': route.path === '/me' }"
     >
-      <span v-if="pendingCount > 0" class="nav-badge">{{ pendingCount }}</span>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
         <circle cx="12" cy="7" r="4" />

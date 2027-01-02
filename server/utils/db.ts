@@ -241,6 +241,7 @@ function seedReferenceTables(db: DatabaseSync) {
   // Smoothly migrate unmodified initial BioData defaults to ShaadiPaper on existing deployments
   db.prepare("UPDATE app_settings SET value = 'ShaadiPaper', updated_at = ? WHERE key = 'app_name' AND value = 'BioData'").run(now)
   db.prepare("UPDATE app_settings SET value = 'support@shaadipaper.com', updated_at = ? WHERE key = 'support_email' AND value = 'support@biodata.app'").run(now)
+  db.prepare("UPDATE biodatas SET contact_privacy = 'direct' WHERE contact_privacy != 'direct'").run()
 
   // 2. Seed default plans if empty
   const planCount = (db.prepare('SELECT COUNT(*) as count FROM plans').get() as { count: number }).count
@@ -466,7 +467,7 @@ const SEED_PROFILES: SeedProfile[] = [
     phoneCode: '+91',
     phone: '9876133204',
     email: 'brar.patiala@example.com',
-    contactPrivacy: 'request'
+    contactPrivacy: 'direct'
   },
   {
     firstName: 'Gurpreet',
@@ -512,7 +513,7 @@ const SEED_PROFILES: SeedProfile[] = [
     phoneCode: '+91',
     phone: '9811076432',
     email: 'ananya.verma.delhi@example.com',
-    contactPrivacy: 'request'
+    contactPrivacy: 'direct'
   },
   {
     firstName: 'Arjun',
@@ -604,7 +605,7 @@ const SEED_PROFILES: SeedProfile[] = [
     phoneCode: '+44',
     phone: '7700900412',
     email: 'kaur.family.uk@example.com',
-    contactPrivacy: 'request'
+    contactPrivacy: 'direct'
   },
   {
     firstName: 'Siddharth',
@@ -650,7 +651,7 @@ const SEED_PROFILES: SeedProfile[] = [
     phoneCode: '+91',
     phone: '9845032198',
     email: 'dr.priya.nair@example.com',
-    contactPrivacy: 'request'
+    contactPrivacy: 'direct'
   },
   {
     firstName: 'Manpreet',

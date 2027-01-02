@@ -9,32 +9,9 @@ const router = useRouter()
 
 await fetchMe(true)
 
-const activeTab = ref<'listing' | 'requests' | 'saved'>('listing')
+const activeTab = ref<'listing' | 'saved'>('listing')
 const togglingVisibility = ref(false)
 const statusNotice = ref('')
-
-const { data: requestsData, refresh: refreshRequests } = await useFetch<{
-  incoming: Array<{
-    id: string
-    status: string
-    note: string
-    createdAt: string
-    requesterName: string
-    requesterInitials: string
-    requesterSummary: string
-  }>
-  outgoing: Array<{
-    id: string
-    status: string
-    createdAt: string
-    biodataId: string
-    targetName: string
-    targetInitials: string
-    targetSummary: string
-  }>
-}>('/api/requests', {
-  immediate: Boolean(me.value?.authenticated)
-})
 
 const { data: savedData, refresh: refreshSaved } = await useFetch<{ items: any[] }>('/api/biodatas', {
   query: { savedOnly: 'true' },
@@ -58,14 +35,6 @@ async function toggleVisibility() {
   } finally {
     togglingVisibility.value = false
   }
-}
-
-async function handleRequestDecision(id: string, status: 'approved' | 'declined') {
-  await $fetch(`/api/requests/${id}`, {
-    method: 'PATCH',
-    body: { status }
-  })
-  await Promise.all([refreshRequests(), fetchMe(true)])
 }
 
 async function handleLanguageChange(event: Event) {
@@ -125,7 +94,7 @@ async function removeSaved(id: string) {
     </div>
 
     <template v-else>
-      <div class="tab-bar" role="tablist">
+      <div class="tab-bar tab-bar--two" role="tablist">
         <button
           type="button"
           class="tab-bar__btn"
@@ -133,17 +102,6 @@ async function removeSaved(id: string) {
           @click="activeTab = 'listing'"
         >
           My Listing
-        </button>
-        <button
-          type="button"
-          class="tab-bar__btn"
-          :class="{ 'tab-bar__btn--active': activeTab === 'requests' }"
-          @click="activeTab = 'requests'; refreshRequests()"
-        >
-          Requests
-          <span v-if="(me.stats.pendingIncomingRequests || 0) > 0">
-            ({{ me.stats.pendingIncomingRequests }})
-          </span>
         </button>
         <button
           type="button"
@@ -196,8 +154,7 @@ async function removeSaved(id: string) {
               <div>{{ me.biodata.city }}, {{ me.biodata.state }}, {{ me.biodata.country }}</div>
               <div>{{ me.biodata.education }} · {{ me.biodata.occupation }} · <strong>{{ me.biodata.incomeDisplay }}</strong></div>
               <div class="biodata-card__muted" style="margin-top: 4px">
-                Phone: {{ me.biodata.phoneCode }} {{ me.biodata.phone }} · Privacy:
-                <strong>{{ me.biodata.contactPrivacy === 'request' ? 'Approval required' : 'Direct to verified members' }}</strong>
+                Phone: {{ me.biodata.phoneCode }} {{ me.biodata.phone }} · Managed by <strong>{{ me.biodata.managedBy }}</strong>
               </div>
             </div>
 
@@ -244,69 +201,7 @@ async function removeSaved(id: string) {
         </div>
       </section>
 
-      <!-- TAB 2: Contact Requests -->
-      <section v-if="activeTab === 'requests'">
-        <div class="section-kicker">Incoming requests</div>
-        <div v-if="!requestsData?.incoming.length" class="empty-inline">
-          No incoming contact requests yet.
-        </div>
-        <div v-else class="biodata-list">
-          <div v-for="req in requestsData.incoming" :key="req.id" class="biodata-card">
-            <div class="biodata-card__top" style="margin-bottom: 10px">
-              <span class="avatar-circle">{{ req.requesterInitials }}</span>
-              <div class="biodata-card__meta">
-                <div class="biodata-card__name">
-                  {{ req.requesterName }}
-                  <span class="chip" :class="req.status === 'approved' ? 'chip--teal' : 'chip--amber'">
-                    {{ req.status }}
-                  </span>
-                </div>
-                <div class="biodata-card__sub">{{ req.requesterSummary }}</div>
-              </div>
-            </div>
-
-            <div v-if="req.status === 'pending'" class="my-actions">
-              <button
-                type="button"
-                class="btn btn--primary btn--sm"
-                @click="handleRequestDecision(req.id, 'approved')"
-              >
-                Approve
-              </button>
-              <button
-                type="button"
-                class="btn btn--subtle btn--sm"
-                @click="handleRequestDecision(req.id, 'declined')"
-              >
-                Decline
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-kicker">Outgoing requests</div>
-        <div v-if="!requestsData?.outgoing.length" class="empty-inline">
-          You haven’t requested any private contacts yet.
-        </div>
-        <div v-else class="biodata-list">
-          <div v-for="req in requestsData.outgoing" :key="req.id" class="biodata-card">
-            <div class="biodata-card__top" style="margin-bottom: 0">
-              <span class="avatar-circle">{{ req.targetInitials }}</span>
-              <div class="biodata-card__meta">
-                <div class="biodata-card__name">
-                  {{ req.targetName }}
-                  <span class="chip" :class="req.status === 'approved' ? 'chip--teal' : 'chip--amber'">
-                    {{ req.status }}
-                  </span>
-                </div>
-                <div class="biodata-card__sub">{{ req.targetSummary }}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: Saved Shortlist -->
+      <!-- TAB 2: Saved Shortlist -->
       <section v-if="activeTab === 'saved'">
         <div v-if="!savedData?.items?.length" class="empty-inline">
           No saved biodatas yet. Tap the bookmark icon while browsing to shortlist matches.
@@ -344,6 +239,10 @@ async function removeSaved(id: string) {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
+}
+
+.tab-bar--two {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .empty-card {

@@ -377,37 +377,6 @@ async function handleSave() {
         />
       </div>
 
-      <div class="field">
-        <label class="field__label">{{ t('contactPrivacy') }}</label>
-        <div class="option-list">
-          <button
-            type="button"
-            class="option-card"
-            :class="{ 'option-card--selected': form.contactPrivacy === 'direct' }"
-            @click="form.contactPrivacy = 'direct'"
-          >
-            <span class="radio-dot"><span class="radio-dot__inner" /></span>
-            <span class="option-card__body">
-              <div class="option-card__title">{{ t('privacyDirect') }}</div>
-              <div class="option-card__sub">Protected with daily view limits against bulk scraping</div>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            class="option-card"
-            :class="{ 'option-card--selected': form.contactPrivacy === 'request' }"
-            @click="form.contactPrivacy = 'request'"
-          >
-            <span class="radio-dot"><span class="radio-dot__inner" /></span>
-            <span class="option-card__body">
-              <div class="option-card__title">{{ t('privacyRequest') }}</div>
-              <div class="option-card__sub">Others send a request; you approve before phone &amp; email are shared</div>
-            </span>
-          </button>
-        </div>
-      </div>
-
       <div class="footer-actions">
         <button id="btn-save-biodata" type="submit" class="btn btn--primary" :disabled="saving">
           {{ saving ? t('saving') : t('saveAndContinue') }}

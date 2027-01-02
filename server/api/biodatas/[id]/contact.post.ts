@@ -41,43 +41,6 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  // Check if profile requires approval first
-  if (target.contact_privacy === 'request') {
-    const existingReq = db
-      .prepare('SELECT * FROM contact_requests WHERE requester_user_id = ? AND target_biodata_id = ?')
-      .get(user.id, target.id) as { id: string; status: string } | undefined
-
-    if (!existingReq) {
-      const body = await readBody(event).catch(() => ({}))
-      const note = typeof body?.note === 'string' ? body.note.trim().slice(0, 280) : ''
-      const now = new Date().toISOString()
-
-      db.prepare(
-        `INSERT INTO contact_requests (id, requester_user_id, target_biodata_id, status, note, created_at, updated_at)
-         VALUES (?, ?, ?, 'pending', ?, ?, ?)`
-      ).run(randomUUID(), user.id, target.id, note, now, now)
-
-      return {
-        status: 'requested' as const,
-        message: 'Contact request sent. You will see their details once they approve.'
-      }
-    }
-
-    if (existingReq.status === 'pending') {
-      return {
-        status: 'requested' as const,
-        message: 'Your contact request is pending approval.'
-      }
-    }
-
-    if (existingReq.status === 'declined') {
-      return {
-        status: 'declined' as const,
-        message: 'This member has chosen not to share their contact details.'
-      }
-    }
-  }
-
   // Enforce daily contact reveal limit (anti-scraping)
   const today = new Date().toISOString().slice(0, 10)
   const alreadyViewedToday = db

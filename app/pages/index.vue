@@ -116,9 +116,6 @@ function startOnboarding() {
   router.push('/verify')
 }
 
-// Interactive Privacy Mode Simulator
-const demoPrivacy = ref<'request' | 'direct'>('request')
-
 // Interactive 3-Step Walkthrough
 const activeStepTab = ref<1 | 2 | 3>(1)
 const stepItems = computed(() => [
@@ -135,7 +132,7 @@ const stepItems = computed(() => [
     title: 'One-Page Biodata',
     time: '2 min',
     headline: 'Everything families need on one calm page',
-    desc: 'Fill in age, height, religion, caste, city, education, work, preferences, and choose whether your phone number needs approval first.',
+    desc: 'Fill in age, height, religion, caste, city, education, work, partner preferences, and contact details on one simple page.',
     highlights: ['India & NRI countries supported', 'Choose Self, Parents, or Sibling contact', 'Edit or pause your listing any time']
   },
   {
@@ -349,9 +346,7 @@ const currentStepDetail = computed(
               <span class="mini-profile__body">
                 <span class="mini-profile__top">
                   <strong>{{ item.displayName }}</strong>
-                  <span class="chip" :class="item.contactPrivacy === 'request' ? 'chip--amber' : 'chip--teal'">
-                    {{ item.contactPrivacy === 'request' ? 'Approval' : 'Verified' }}
-                  </span>
+                  <span class="chip chip--teal">Verified</span>
                 </span>
                 <span class="mini-profile__meta">
                   {{ item.age }} yrs · {{ item.religion }}<template v-if="item.caste"> · {{ item.caste }}</template>
@@ -377,52 +372,41 @@ const currentStepDetail = computed(
       </div>
     </section>
 
-    <!-- INTERACTIVE PRIVACY MODE SIMULATOR -->
+    <!-- FAMILY TRUST & DIRECT CONNECTION -->
     <section class="content-section content-section--tinted">
       <div class="site-container privacy-grid">
         <div>
           <div class="section-kicker" style="margin-top: 0;">Built for family trust</div>
-          <h2 class="section-title">{{ t('privacySectionTitle') }}</h2>
-          <p class="section-sub">{{ t('privacySectionSub') }}</p>
+          <h2 class="section-title">Direct contact — protected from spam</h2>
+          <p class="section-sub">
+            No waiting days for chat approvals. Paid, verified families can connect directly by phone or WhatsApp, while daily view limits keep brokers out.
+          </p>
 
-          <div class="option-list" style="margin-top: 18px;">
-            <button
-              id="sim-privacy-request"
-              type="button"
-              class="option-card"
-              :class="{ 'option-card--selected': demoPrivacy === 'request' }"
-              @click="demoPrivacy = 'request'"
-            >
-              <span class="radio-dot"><span class="radio-dot__inner" /></span>
-              <span class="option-card__body">
-                <div class="option-card__title">{{ t('privacyRequest') }}</div>
-                <div class="option-card__sub">
-                  Members send a contact request first. Your phone &amp; email stay hidden until you tap Approve.
-                </div>
-              </span>
-            </button>
-
-            <button
-              id="sim-privacy-direct"
-              type="button"
-              class="option-card"
-              :class="{ 'option-card--selected': demoPrivacy === 'direct' }"
-              @click="demoPrivacy = 'direct'"
-            >
-              <span class="radio-dot"><span class="radio-dot__inner" /></span>
-              <span class="option-card__body">
-                <div class="option-card__title">{{ t('privacyDirect') }}</div>
-                <div class="option-card__sub">
-                  Paid members can view your number directly, protected by a 15/day anti-scraping quota.
-                </div>
-              </span>
-            </button>
-          </div>
+          <ul class="checklist" style="margin-top: 18px;">
+            <li>
+              <svg class="checklist__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Verified paid members only:</strong> Contact numbers stay hidden in preview mode.</span>
+            </li>
+            <li>
+              <svg class="checklist__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Daily view quota ({{ me?.stats.dailyViewsLimit ?? 15 }}/day):</strong> Blocks bulk scraping and marriage bureaus.</span>
+            </li>
+            <li>
+              <svg class="checklist__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span><strong>Pause or edit any time:</strong> Hide your biodata in one tap once you find a match.</span>
+            </li>
+          </ul>
         </div>
 
-        <!-- Live Interactive Mock Preview Card -->
+        <!-- Sample Biodata Card Preview -->
         <div class="sim-stage">
-          <div class="sim-label">Live preview of how others see your card</div>
+          <div class="sim-label">How your biodata card appears to verified members</div>
           <div class="biodata-card sim-card">
             <div class="biodata-card__top">
               <span class="avatar-circle">AV</span>
@@ -441,26 +425,16 @@ const currentStepDetail = computed(
               <div class="sim-badges">
                 <span class="chip">5'3"</span>
                 <span class="chip">Never married</span>
-                <span
-                  class="chip"
-                  :class="demoPrivacy === 'request' ? 'chip--amber' : 'chip--teal'"
-                >
-                  {{ demoPrivacy === 'request' ? 'Approval required' : 'Direct contact' }}
-                </span>
+                <span class="chip chip--teal">Verified</span>
               </div>
             </div>
 
             <button type="button" class="btn btn--outline btn--sm" @click="startOnboarding">
-              {{ demoPrivacy === 'request' ? t('requestContact') : t('viewContact') }}
+              {{ t('viewContact') }}
             </button>
 
             <p class="sim-caption">
-              <template v-if="demoPrivacy === 'request'">
-                Phone number stays hidden until your family reviews the requester's biodata and taps <strong>Approve</strong>.
-              </template>
-              <template v-else>
-                Only paid, email-verified members can reveal your number — capped at 15 views/day to stop brokers.
-              </template>
+              Only paid, email-verified members can reveal your number — capped at {{ me?.stats.dailyViewsLimit ?? 15 }} views/day to stop brokers.
             </p>
           </div>
         </div>

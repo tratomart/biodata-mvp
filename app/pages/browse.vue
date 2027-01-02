@@ -247,11 +247,6 @@ async function openContact(profile: BiodataCard) {
 
 function getContactButtonLabel(profile: BiodataCard) {
   if (profile.isOwn) return 'Your biodata'
-  if (profile.contactPrivacy === 'request') {
-    if (profile.requestStatus === 'approved') return t('viewContact')
-    if (profile.requestStatus === 'pending') return t('requestPending')
-    return t('requestContact')
-  }
   return t('viewContact')
 }
 
@@ -514,7 +509,6 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
             <span v-if="profile.height" class="chip">{{ profile.height.split(' ')[0] }}</span>
             <span class="chip">{{ profile.maritalStatus }}</span>
             <span class="chip chip--teal">By {{ profile.managedBy }}</span>
-            <span v-if="profile.contactPrivacy === 'request'" class="chip chip--amber">Approval required</span>
           </div>
         </div>
 

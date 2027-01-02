@@ -668,9 +668,9 @@ async function saveSettings() {
           </div>
 
           <div class="kpi-card">
-            <span class="kpi-label">Contact Activity</span>
+            <span class="kpi-label">Contact Views Today</span>
             <strong class="kpi-val">{{ overview.counts.contactViewsToday }}</strong>
-            <span class="kpi-meta">Views today · {{ overview.counts.pendingRequests }} pending requests</span>
+            <span class="kpi-meta">Direct contact reveals today</span>
           </div>
 
           <div class="kpi-card">
