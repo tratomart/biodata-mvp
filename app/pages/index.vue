@@ -624,11 +624,13 @@ const currentStepDetail = computed(
 <style scoped>
 .announcement-bar {
   background: var(--brand-primary);
-  color: #ffffff;
-  font-size: 0.84rem;
+  color: #fffdf8;
+  font-size: 0.82rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   text-align: center;
-  padding: 8px 12px;
+  padding: 7px 12px;
+  border-bottom: 1px solid #073232;
 }
 
 .site-container {
@@ -644,14 +646,15 @@ const currentStepDetail = computed(
   }
 }
 
+/* Newspaper / Stationery Masthead Header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
   width: 100%;
-  background: rgba(251, 250, 246, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px double var(--border-strong);
 }
 
 .site-header__inner {
@@ -679,29 +682,29 @@ const currentStepDetail = computed(
 
 .lang-mobile-select {
   height: 36px;
-  padding: 0 26px 0 11px;
-  border-radius: 999px;
-  border: 1.25px solid var(--border-subtle);
-  background-color: var(--bg-subtle);
+  padding: 0 26px 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-page);
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   outline: none;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23535c5a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23534d43' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 9px center;
+  background-position: right 8px center;
 }
 
 .lang-switcher {
   display: none;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px;
 }
 
 @media (min-width: 780px) {
@@ -718,8 +721,8 @@ const currentStepDetail = computed(
   border: none;
   background: transparent;
   padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 0.8rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-secondary);
   cursor: pointer;
@@ -728,7 +731,7 @@ const currentStepDetail = computed(
 
 .lang-pill--active {
   background: var(--brand-primary);
-  color: #ffffff;
+  color: #fffdf8;
 }
 
 .lang-select {
@@ -744,7 +747,7 @@ const currentStepDetail = computed(
 
 .header-nav-link {
   display: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-primary);
   padding: 6px 8px;
@@ -760,16 +763,16 @@ const currentStepDetail = computed(
   width: auto;
   min-height: 36px;
   padding: 6px 13px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   white-space: nowrap;
 }
 
-/* Hero Section */
+/* Hero Section — Fine Paper Desk */
 .hero-section {
-  padding: 26px 0 42px;
+  padding: 26px 0 44px;
   background:
-    radial-gradient(circle at 12% 18%, rgba(15, 92, 92, 0.06), transparent 46%),
-    radial-gradient(circle at 88% 82%, rgba(186, 154, 96, 0.07), transparent 48%),
+    radial-gradient(circle at 12% 18%, rgba(166, 91, 43, 0.06), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(14, 84, 84, 0.06), transparent 48%),
     var(--bg-page);
 }
 
@@ -786,7 +789,7 @@ const currentStepDetail = computed(
 
 @media (min-width: 880px) {
   .hero-section {
-    padding: 56px 0 68px;
+    padding: 54px 0 68px;
   }
 
   .hero-grid {
@@ -798,24 +801,25 @@ const currentStepDetail = computed(
 
 .hero-title {
   margin: 0 0 14px;
-  font-size: clamp(1.85rem, 6.2vw, 3rem);
-  font-weight: 800;
-  line-height: 1.13;
-  letter-spacing: -0.032em;
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 6.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
   color: var(--text-primary);
 }
 
 .hero-sub {
   margin: 0 0 22px;
   font-size: 0.98rem;
-  line-height: 1.56;
+  line-height: 1.58;
   color: var(--text-secondary);
   max-width: 52ch;
 }
 
 @media (min-width: 640px) {
   .hero-sub {
-    font-size: 1.06rem;
+    font-size: 1.05rem;
   }
 }
 
@@ -847,8 +851,8 @@ const currentStepDetail = computed(
 
 .stats-strip {
   margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
@@ -862,14 +866,15 @@ const currentStepDetail = computed(
 }
 
 .stat-item strong {
-  font-size: 1.16rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
   color: var(--brand-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .stat-item span {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
   line-height: 1.25;
@@ -877,30 +882,34 @@ const currentStepDetail = computed(
 
 @media (min-width: 640px) {
   .stat-item strong {
-    font-size: 1.28rem;
+    font-size: 1.48rem;
   }
 
   .stat-item span {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 }
 
-/* Interactive Finder Card */
+/* Interactive Directory Folio Card — Stacked Stationery Paper */
 .finder-card {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
   background: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  border-top: 4px double var(--brand-primary);
+  border-radius: var(--radius-md);
   padding: 16px;
-  box-shadow: var(--shadow-elevated);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 12px 28px rgba(42, 33, 20, 0.09),
+    5px 5px 0 -1px #f3ece0,
+    5px 5px 0 #cfc3ad;
 }
 
 @media (min-width: 640px) {
   .finder-card {
-    border-radius: 22px;
     padding: 20px;
   }
 }
@@ -910,7 +919,9 @@ const currentStepDetail = computed(
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--border-subtle);
 }
 
 .finder-card__head > div {
@@ -919,8 +930,9 @@ const currentStepDetail = computed(
 
 .finder-card__title {
   margin: 0;
-  font-size: 1.08rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
 }
 
 .finder-card__hint {
@@ -930,8 +942,8 @@ const currentStepDetail = computed(
 }
 
 .finder-count {
-  font-size: 0.76rem;
-  padding: 4px 9px;
+  font-size: 0.74rem;
+  padding: 3px 9px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -939,7 +951,7 @@ const currentStepDetail = computed(
 .finder-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   margin-bottom: 12px;
   min-width: 0;
 }
@@ -947,18 +959,19 @@ const currentStepDetail = computed(
 .finder-gender {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  padding: 4px;
+  gap: 4px;
+  padding: 3px;
   background: var(--bg-subtle);
-  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
 }
 
 .finder-seg {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 8px 4px;
-  border-radius: 9px;
-  font-size: 0.84rem;
+  padding: 7px 4px;
+  border-radius: 3px;
+  font-size: 0.83rem;
   font-weight: 700;
   color: var(--text-secondary);
   cursor: pointer;
@@ -970,8 +983,9 @@ const currentStepDetail = computed(
 
 .finder-seg--active {
   background: var(--bg-surface);
+  border-color: var(--border-strong);
   color: var(--brand-primary);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(42, 33, 20, 0.08);
 }
 
 .finder-selects {
@@ -1004,7 +1018,7 @@ const currentStepDetail = computed(
   padding: 22px 12px;
   text-align: center;
   border: 1px dashed var(--border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 0.88rem;
   color: var(--text-secondary);
   display: flex;
@@ -1013,15 +1027,17 @@ const currentStepDetail = computed(
   gap: 6px;
 }
 
+/* Index-Card Mini Biodata Slips */
 .mini-profile {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
   text-align: left;
-  padding: 11px 12px;
-  border-radius: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-strong);
   background: var(--bg-page);
   display: flex;
   align-items: center;
@@ -1032,6 +1048,7 @@ const currentStepDetail = computed(
 
 .mini-profile:hover {
   border-color: var(--brand-primary);
+  border-left-color: var(--brand-primary);
   background: var(--bg-tint);
   transform: translateY(-1px);
 }
@@ -1039,7 +1056,7 @@ const currentStepDetail = computed(
 .mini-avatar {
   width: 38px;
   height: 38px;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   flex-shrink: 0;
 }
 
@@ -1056,7 +1073,8 @@ const currentStepDetail = computed(
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.92rem;
+  font-family: var(--font-serif);
+  font-size: 1.03rem;
   min-width: 0;
 }
 
@@ -1111,17 +1129,18 @@ const currentStepDetail = computed(
 
 .section-title {
   margin: 0 0 10px;
-  font-size: clamp(1.45rem, 4.5vw, 2.05rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .section-sub {
   margin: 0;
   font-size: 0.96rem;
   color: var(--text-secondary);
-  line-height: 1.55;
+  line-height: 1.56;
   max-width: 54ch;
 }
 
@@ -1148,25 +1167,23 @@ const currentStepDetail = computed(
 
 .sim-stage {
   min-width: 0;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  background: var(--bg-parchment);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
   padding: 16px;
-  box-shadow: var(--shadow-card);
 }
 
 .sim-label {
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  color: var(--seal-accent);
   margin-bottom: 12px;
 }
 
 .sim-card {
-  background: var(--bg-page);
-  box-shadow: none;
+  background: var(--bg-surface);
 }
 
 .sim-badges {
@@ -1178,9 +1195,9 @@ const currentStepDetail = computed(
 
 .sim-caption {
   margin: 12px 0 0;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 /* Interactive 3-Step Walkthrough */
@@ -1206,29 +1223,33 @@ const currentStepDetail = computed(
   min-width: 0;
   text-align: left;
   padding: 13px 15px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   display: flex;
   align-items: center;
   gap: 12px;
   cursor: pointer;
+  box-shadow: var(--shadow-card);
   transition: all 0.16s ease;
 }
 
 .step-tab--active {
   border-color: var(--brand-primary);
   background: var(--bg-tint);
+  box-shadow: 0 0 0 1px var(--brand-primary) inset;
 }
 
 .step-tab__num {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-parchment);
   color: var(--brand-primary);
-  font-weight: 800;
-  font-size: 0.86rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.96rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1237,7 +1258,8 @@ const currentStepDetail = computed(
 
 .step-tab--active .step-tab__num {
   background: var(--brand-primary);
-  color: #ffffff;
+  border-color: var(--brand-primary);
+  color: #fffdf8;
 }
 
 .step-tab__info {
@@ -1252,20 +1274,21 @@ const currentStepDetail = computed(
 }
 
 .step-tab__info span {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
 .step-detail-panel {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border: 1px solid var(--border-strong);
+  border-top: 3px double var(--brand-primary);
+  border-radius: var(--radius-md);
   padding: 20px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   align-items: center;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-sheet-stack);
 }
 
 .step-detail-panel > * {
@@ -1274,7 +1297,7 @@ const currentStepDetail = computed(
 
 @media (min-width: 760px) {
   .step-detail-panel {
-    padding: 24px;
+    padding: 26px;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: 32px;
   }
@@ -1282,8 +1305,9 @@ const currentStepDetail = computed(
 
 .step-detail-panel__copy h3 {
   margin: 0 0 8px;
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 700;
 }
 
 .step-detail-panel__copy p {
@@ -1302,8 +1326,8 @@ const currentStepDetail = computed(
 
 .compare-row {
   padding: 13px 15px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   display: flex;
   flex-direction: column;
@@ -1313,6 +1337,7 @@ const currentStepDetail = computed(
 
 .compare-row--brand {
   border-color: var(--brand-primary);
+  border-left: 3px solid var(--brand-primary);
   background: var(--bg-tint);
   color: var(--brand-primary);
 }
@@ -1322,10 +1347,10 @@ const currentStepDetail = computed(
   font-size: 0.85rem;
 }
 
-/* Footer */
+/* Stationery Footer */
 .site-footer {
-  background: var(--bg-page);
-  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-top: 3px double var(--border-strong);
   padding: 22px 0;
 }
 

@@ -537,6 +537,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   <!-- Full Biodata Detail Modal -->
   <div v-if="detailProfile" class="modal-backdrop" @click.self="detailProfile = null; reportOpen = false">
     <div class="modal-sheet" role="dialog" aria-modal="true" :aria-label="detailProfile.displayName">
+      <div class="sheet-masthead">SHAADIPAPER · MATRIMONIAL BIODATA</div>
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 12px;">
           <span class="avatar-circle">{{ detailProfile.initials }}</span>
@@ -844,8 +845,8 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 <style scoped>
 .filter-strip--compact {
   padding: 10px 10px 9px;
-  background: rgba(251, 250, 246, 0.96);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 253, 248, 0.97);
+  backdrop-filter: blur(8px);
 }
 
 .search-bar-row {
@@ -857,20 +858,22 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 .search-box {
   flex: 1;
   min-width: 0;
-  height: 42px;
+  height: 41px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1.5px solid var(--border-subtle);
-  background: var(--bg-surface);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  box-shadow: 0 1px 2px rgba(42, 33, 20, 0.04) inset;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .search-box:focus-within {
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.1);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(14, 84, 84, 0.11);
 }
 
 .search-box__icon {
@@ -884,12 +887,12 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   border: none;
   background: transparent;
   outline: none;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--text-primary);
 }
 
 .search-box__input::placeholder {
-  color: #939b98;
+  color: #9b9283;
 }
 
 .search-box__clear {
@@ -898,7 +901,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   color: var(--text-secondary);
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: 3px;
   font-size: 0.72rem;
   cursor: pointer;
   display: inline-flex;
@@ -908,19 +911,20 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 }
 
 .filters-trigger {
-  height: 42px;
-  padding: 0 13px;
-  border-radius: 12px;
-  border: 1.5px solid var(--border-subtle);
+  height: 41px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
   flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(42, 33, 20, 0.05);
   transition: all 0.15s ease;
 }
 
@@ -934,9 +938,9 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   min-width: 19px;
   height: 19px;
   padding: 0 5px;
-  border-radius: 999px;
-  background: var(--brand-primary);
-  color: #ffffff;
+  border-radius: 3px;
+  background: var(--seal-accent);
+  color: #fffdf8;
   font-size: 0.72rem;
   font-weight: 800;
   display: inline-flex;
@@ -944,7 +948,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   justify-content: center;
 }
 
-/* Single-line horizontally scrollable quick pills */
+/* Single-line horizontally scrollable paper index tabs */
 .quick-rail {
   margin-top: 8px;
   display: flex;
@@ -961,13 +965,13 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 }
 
 .quick-pill {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
@@ -981,7 +985,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 .quick-pill--active {
   background: var(--brand-primary);
   border-color: var(--brand-primary);
-  color: #ffffff;
+  color: #fffdf8;
 }
 
 .quick-pill--selected {
@@ -992,7 +996,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 
 .quick-pill--ghost {
   background: var(--bg-subtle);
-  border-color: transparent;
+  border-color: var(--border-subtle);
   color: var(--text-secondary);
 }
 
@@ -1003,8 +1007,8 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 
 .quick-rail__sep {
   width: 1px;
-  height: 18px;
-  background: var(--border-subtle);
+  height: 16px;
+  background: var(--border-strong);
   flex-shrink: 0;
   margin: 0 2px;
 }
@@ -1012,7 +1016,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 .quick-clear {
   border: none;
   background: transparent;
-  color: var(--brand-primary);
+  color: var(--seal-accent);
   font-size: 0.8rem;
   font-weight: 700;
   padding: 4px 6px;
@@ -1021,7 +1025,7 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   cursor: pointer;
 }
 
-/* Filter Bottom Sheet */
+/* Filter Stationery Sheet */
 .filter-sheet {
   padding-bottom: 16px;
 }
@@ -1035,28 +1039,29 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 
 .filter-group__label {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  color: var(--seal-accent);
   margin-bottom: 8px;
 }
 
 .sheet-seg {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding: 4px;
+  gap: 5px;
+  padding: 3px;
   background: var(--bg-subtle);
-  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
 }
 
 .sheet-seg__btn {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 9px 6px;
-  border-radius: 9px;
+  padding: 8px 6px;
+  border-radius: 3px;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-secondary);
@@ -1066,8 +1071,9 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 
 .sheet-seg__btn--active {
   background: var(--bg-surface);
+  border-color: var(--border-strong);
   color: var(--brand-primary);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(42, 33, 20, 0.08);
 }
 
 .sheet-chips {
@@ -1077,12 +1083,12 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 }
 
 .sheet-chip {
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1.25px solid var(--border-subtle);
+  padding: 7px 11px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1118,24 +1124,26 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   align-items: center;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px dashed var(--border-strong);
 }
 
 .browse-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-subtle);
 }
 
 .browse-title {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 1.55rem;
 }
 
 .result-count {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.83rem;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
@@ -1231,5 +1239,16 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.sheet-masthead {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--seal-accent);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 </style>

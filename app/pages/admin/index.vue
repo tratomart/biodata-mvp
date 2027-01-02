@@ -1297,9 +1297,9 @@ async function saveSettings() {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(251, 250, 246, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 253, 248, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px double var(--border-strong);
 }
 
 .admin-topbar__inner {
@@ -1340,12 +1340,12 @@ async function saveSettings() {
 }
 
 .admin-nav__btn {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 0.84rem;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1355,7 +1355,7 @@ async function saveSettings() {
 .admin-nav__btn--active {
   background: var(--brand-primary);
   border-color: var(--brand-primary);
-  color: #ffffff;
+  color: #fffdf8;
 }
 
 .admin-main {
@@ -1375,9 +1375,10 @@ async function saveSettings() {
 
 .admin-h1 {
   margin: 0;
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .admin-sub {
@@ -1402,8 +1403,9 @@ async function saveSettings() {
 
 .kpi-card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  border-top: 3px double var(--brand-primary);
+  border-radius: var(--radius-md);
   padding: 15px;
   display: flex;
   flex-direction: column;
@@ -1412,16 +1414,17 @@ async function saveSettings() {
 }
 
 .kpi-label {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  color: var(--seal-accent);
 }
 
 .kpi-val {
-  font-size: 1.85rem;
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 700;
   line-height: 1.1;
   color: var(--brand-primary);
 }
