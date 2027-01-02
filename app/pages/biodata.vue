@@ -9,7 +9,7 @@ import {
   getCountryInfo
 } from '../../shared/data/catalogs'
 
-useHead({ title: 'Your biodata — BioData' })
+useHead({ title: 'Your Biodata — ShaadiPaper' })
 
 const { t } = useI18n()
 const { me, fetchMe } = useAuth()

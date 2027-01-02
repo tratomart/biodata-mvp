@@ -104,7 +104,7 @@ export default defineEventHandler(() => {
 
   return {
     settings: {
-      appName: settings.app_name || 'BioData',
+      appName: settings.app_name || 'ShaadiPaper',
       supportEmail: settings.support_email || '',
       supportWhatsapp: settings.support_whatsapp || '',
       dailyContactLimit: Number(settings.daily_contact_limit || 15),

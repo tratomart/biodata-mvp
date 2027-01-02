@@ -35,7 +35,7 @@ function goBack(backTo?: string) {
             <line x1="8" y1="16" x2="13" y2="16" />
           </svg>
         </span>
-        <span>BioData</span>
+        <span>ShaadiPaper</span>
       </NuxtLink>
       <button
         v-else

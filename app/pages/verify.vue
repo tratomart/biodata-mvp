@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Verify your Email — BioData' })
+useHead({ title: 'Verify your Email — ShaadiPaper' })
 
 const { locale, t } = useI18n()
 const { fetchMe } = useAuth()

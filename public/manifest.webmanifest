@@ -1,0 +1,16 @@
+{
+  "name": "ShaadiPaper — Matrimonial Biodata Directory",
+  "short_name": "ShaadiPaper",
+  "description": "Simple, private matrimonial biodata directory — without subscriptions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0F5C5C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

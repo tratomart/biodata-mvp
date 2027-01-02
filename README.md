@@ -1,6 +1,6 @@
-# BioData — Full-Stack Nuxt MVP
+# ShaadiPaper (`shaadipaper.com`) — Full-Stack Nuxt MVP
 
-A clean, multilingual, pay-once matrimonial biodata directory built with **Nuxt 4 (Vue 3 + TypeScript + Nitro)** and zero-dependency **SQLite (`node:sqlite`)**, ready to deploy on **Dokploy**.
+A clean, multilingual, pay-once matrimonial biodata directory built with **Nuxt 4 (Vue 3 + TypeScript + Nitro)** and zero-dependency **SQLite (`node:sqlite`)**, deployed at **https://shaadipaper.com** on **Dokploy**.
 
 ## Features
 

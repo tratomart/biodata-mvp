@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FAF8F4"/>
+  <circle cx="150" cy="110" r="240" fill="#0F5C5C" fill-opacity="0.06"/>
+  <circle cx="1060" cy="540" r="260" fill="#B89860" fill-opacity="0.08"/>
+  <rect x="96" y="88" width="76" height="76" rx="20" fill="#0F5C5C"/>
+  <rect x="115" y="103" width="38" height="46" rx="6" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+  <line x1="124" y1="117" x2="144" y2="117" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="124" y1="128" x2="144" y2="128" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="124" y1="139" x2="136" y2="139" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="192" y="140" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="800" fill="#1A1F1E">ShaadiPaper</text>
+  <text x="96" y="275" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="62" font-weight="800" fill="#1A1F1E">Simple, private matrimonial</text>
+  <text x="96" y="352" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="62" font-weight="800" fill="#0F5C5C">biodata — without subscriptions.</text>
+  <text x="96" y="432" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="500" fill="#535C5A">One clean page. One fair payment. Built-in phone privacy.</text>
+  <rect x="96" y="492" width="310" height="58" rx="14" fill="#0F5C5C"/>
+  <text x="132" y="530" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">shaadipaper.com</text>
+</svg>

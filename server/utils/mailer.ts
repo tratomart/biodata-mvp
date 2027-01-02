@@ -10,7 +10,7 @@ export async function sendOtpEmail(email: string, code: string): Promise<SendOtp
   const smtpHost = String(config.smtpHost || '').trim()
 
   if (!smtpHost) {
-    console.info(`[BioData OTP - Demo Mode] Email: ${email} | Code: ${code}`)
+    console.info(`[ShaadiPaper OTP - Demo Mode] Email: ${email} | Code: ${code}`)
     return {
       deliveredVia: 'demo',
       demoCode: code
@@ -31,14 +31,14 @@ export async function sendOtpEmail(email: string, code: string): Promise<SendOtp
   })
 
   await transporter.sendMail({
-    from: String(config.smtpFrom || 'BioData <no-reply@biodata.local>'),
+    from: String(config.smtpFrom || 'ShaadiPaper <no-reply@shaadipaper.com>'),
     to: email,
-    subject: `${code} is your BioData verification code`,
-    text: `Your BioData 6-digit verification code is ${code}. It expires in 10 minutes.\n\nIf you did not request this, you can safely ignore this email.`,
+    subject: `${code} is your ShaadiPaper verification code`,
+    text: `Your ShaadiPaper 6-digit verification code is ${code}. It expires in 10 minutes.\n\nIf you did not request this, you can safely ignore this email.\nhttps://shaadipaper.com`,
     html: `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background: #FAF8F4; border-radius: 16px;">
-        <h2 style="color: #0F5C5C; margin-top: 0;">BioData Verification</h2>
-        <p style="color: #3B4240; font-size: 15px;">Enter this 6-digit code to verify your email address:</p>
+        <h2 style="color: #0F5C5C; margin-top: 0;">ShaadiPaper Verification</h2>
+        <p style="color: #3B4240; font-size: 15px;">Enter this 6-digit code to verify your email address on <strong>shaadipaper.com</strong>:</p>
         <div style="background: #FFFFFF; border: 1px solid #D9D5CA; border-radius: 12px; padding: 18px; text-align: center; font-size: 32px; font-weight: 700; letter-spacing: 8px; color: #1B1E1D;">
           ${code}
         </div>

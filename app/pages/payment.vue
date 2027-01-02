@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Pay to add your biodata — BioData' })
+useHead({ title: 'Pay to Add Your Biodata — ShaadiPaper' })
 
 const { t } = useI18n()
 const { me, fetchMe } = useAuth()
@@ -80,7 +80,7 @@ async function handlePay() {
         key: order.keyId,
         amount: order.amountPaise,
         currency: order.currency,
-        name: pubConfig.value?.settings.appName || 'BioData',
+        name: pubConfig.value?.settings.appName || 'ShaadiPaper',
         description: order.planName || 'Biodata Listing',
         order_id: order.orderId,
         prefill: {

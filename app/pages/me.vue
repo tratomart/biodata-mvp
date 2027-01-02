@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LANGUAGES } from '../../shared/data/catalogs'
 
-useHead({ title: 'My biodata — BioData' })
+useHead({ title: 'My Biodata — ShaadiPaper' })
 
 const { locale, setLocale } = useI18n()
 const { me, fetchMe, logout } = useAuth()

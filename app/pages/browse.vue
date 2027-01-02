@@ -1,5 +1,16 @@
 <script setup lang="ts">
-useHead({ title: 'Browse biodata — BioData' })
+useHead({
+  title: 'Browse Matrimonial Biodata — ShaadiPaper',
+  meta: [
+    {
+      name: 'description',
+      content:
+        'Filter verified matrimonial biodatas by gender, age, religion, caste, and location on ShaadiPaper.'
+    },
+    { property: 'og:url', content: 'https://shaadipaper.com/browse' }
+  ],
+  link: [{ rel: 'canonical', href: 'https://shaadipaper.com/browse' }]
+})
 
 const { t } = useI18n()
 const { me, fetchMe } = useAuth()
@@ -246,11 +257,12 @@ function getContactButtonLabel(profile: BiodataCard) {
 
 async function shareBiodata(profile: BiodataCard) {
   const summary = [
-    `BioData Profile: ${profile.displayName}`,
+    `ShaadiPaper Profile: ${profile.displayName}`,
     `${profile.age} yrs · ${profile.gender} · ${profile.religion}${profile.caste ? ` · ${profile.caste}` : ''}`,
     `${profile.city}, ${profile.state}, ${profile.country}`,
     `${profile.education} · ${profile.occupation} · ${profile.incomeDisplay}`,
-    profile.preference ? `Preference: ${profile.preference}` : ''
+    profile.preference ? `Preference: ${profile.preference}` : '',
+    'Browse on https://shaadipaper.com'
   ]
     .filter(Boolean)
     .join('\n')
@@ -288,7 +300,9 @@ async function submitReport() {
 
 function whatsappHref(phoneCode: string, phone: string, name: string) {
   const digits = `${phoneCode}${phone}`.replace(/[^\d]/g, '')
-  const text = encodeURIComponent(`Namaste, I saw ${name}'s biodata on BioData and would like to connect.`)
+  const text = encodeURIComponent(
+    `Namaste, I saw ${name}'s biodata on ShaadiPaper (shaadipaper.com) and would like to connect.`
+  )
   return `https://wa.me/${digits}?text=${text}`
 }
 </script>

@@ -6,14 +6,17 @@ definePageMeta({
 })
 
 useHead({
-  title: 'BioData — Simple, Private Matrimonial Biodata Directory',
+  title: 'ShaadiPaper — Simple, Private Matrimonial Biodata Directory',
   meta: [
     {
       name: 'description',
       content:
-        'Explore verified matrimonial biodatas with live filters, phone privacy controls, and a single transparent listing fee — no recurring subscriptions.'
-    }
-  ]
+        'Explore verified matrimonial biodatas with live filters, phone privacy controls, and a single transparent listing fee on ShaadiPaper — no recurring subscriptions.'
+    },
+    { property: 'og:url', content: 'https://shaadipaper.com/' },
+    { property: 'og:title', content: 'ShaadiPaper — Simple, Private Matrimonial Biodata Directory' }
+  ],
+  link: [{ rel: 'canonical', href: 'https://shaadipaper.com/' }]
 })
 
 const { locale, setLocale, t } = useI18n()
@@ -24,6 +27,7 @@ const router = useRouter()
 
 await fetchMe()
 
+const brandName = computed(() => pubConfig.value?.settings.appName || config.public.appName || 'ShaadiPaper')
 const price = computed(() => pubConfig.value?.defaultPlanPriceInr ?? config.public.listingPriceInr ?? 499)
 const announcement = computed(() => pubConfig.value?.settings.announcementBanner || '')
 
@@ -166,7 +170,7 @@ const currentStepDetail = computed(
             <line x1="8" y1="16" x2="13" y2="16" />
           </svg>
         </span>
-        <span>BioData</span>
+        <span>{{ brandName }}</span>
       </NuxtLink>
 
       <div class="header-right">
@@ -467,7 +471,7 @@ const currentStepDetail = computed(
     <section class="content-section">
       <div class="site-container">
         <div class="center-head">
-          <div class="section-kicker" style="margin-top: 0;">How BioData works</div>
+          <div class="section-kicker" style="margin-top: 0;">How {{ brandName }} works</div>
           <h2 class="section-title">{{ t('howItWorksTitle') }}</h2>
           <p class="section-sub">{{ t('howItWorksSub') }}</p>
         </div>
@@ -527,7 +531,7 @@ const currentStepDetail = computed(
               <span class="compare-muted">₹ 4,500+ / 3 months · Auto-renewal calls</span>
             </div>
             <div class="compare-row compare-row--brand">
-              <strong>BioData directory</strong>
+              <strong>{{ brandName }} directory</strong>
               <strong>₹ {{ price }} one-time · Edit or pause anytime</strong>
             </div>
           </div>
@@ -577,7 +581,8 @@ const currentStepDetail = computed(
             <line x1="8" y1="16" x2="13" y2="16" />
           </svg>
         </span>
-        <span>BioData</span>
+        <span>{{ brandName }}</span>
+        <span class="compare-muted" style="font-weight: 500;">· shaadipaper.com</span>
       </div>
       <div class="footer-links">
         <NuxtLink to="/browse">{{ t('navBrowse') }}</NuxtLink>

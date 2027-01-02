@@ -224,8 +224,8 @@ function seedReferenceTables(db: DatabaseSync) {
 
   // 1. Seed default app_settings
   const defaultSettings: Record<string, string> = {
-    app_name: 'BioData',
-    support_email: 'support@biodata.app',
+    app_name: 'ShaadiPaper',
+    support_email: 'support@shaadipaper.com',
     support_whatsapp: '',
     daily_contact_limit: String(config.dailyContactLimit || 15),
     default_language: 'en',
@@ -238,6 +238,9 @@ function seedReferenceTables(db: DatabaseSync) {
   for (const [k, v] of Object.entries(defaultSettings)) {
     insertSetting.run(k, v, now)
   }
+  // Smoothly migrate unmodified initial BioData defaults to ShaadiPaper on existing deployments
+  db.prepare("UPDATE app_settings SET value = 'ShaadiPaper', updated_at = ? WHERE key = 'app_name' AND value = 'BioData'").run(now)
+  db.prepare("UPDATE app_settings SET value = 'support@shaadipaper.com', updated_at = ? WHERE key = 'support_email' AND value = 'support@biodata.app'").run(now)
 
   // 2. Seed default plans if empty
   const planCount = (db.prepare('SELECT COUNT(*) as count FROM plans').get() as { count: number }).count

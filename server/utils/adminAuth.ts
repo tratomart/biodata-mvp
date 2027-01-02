@@ -13,7 +13,7 @@ export function isDefaultAdminPassword(): boolean {
 
 export function verifyAdminCredentials(email: string, password: string): boolean {
   const config = useRuntimeConfig()
-  const expectedEmail = String(config.adminEmail || 'admin@biodata.app').trim().toLowerCase()
+  const expectedEmail = String(config.adminEmail || 'admin@shaadipaper.com').trim().toLowerCase()
   const expectedPass = String(config.adminPassword || 'admin1234')
 
   if (email.trim().toLowerCase() !== expectedEmail) return false

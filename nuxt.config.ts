@@ -1,3 +1,5 @@
+const siteUrl = (process.env.SITE_URL || 'https://shaadipaper.com').replace(/\/$/, '')
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
@@ -6,18 +8,52 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'BioData — Simple, Private Matrimonial Biodata Directory',
+      title: 'ShaadiPaper — Simple, Private Matrimonial Biodata Directory',
       htmlAttrs: { lang: 'en' },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'application-name', content: 'ShaadiPaper' },
+        { name: 'apple-mobile-web-app-title', content: 'ShaadiPaper' },
+        { name: 'author', content: 'ShaadiPaper' },
         {
           name: 'description',
-          content: 'A clean, pay-once matrimonial biodata directory for India and the diaspora. List your biodata once, filter with clarity, and connect with privacy.'
+          content:
+            'Create your matrimonial biodata on one clean page, pay once, and browse verified families across India and abroad on ShaadiPaper — zero subscriptions, built-in phone privacy.'
         },
-        { name: 'theme-color', content: '#0F5C5C' }
+        {
+          name: 'keywords',
+          content:
+            'ShaadiPaper, matrimonial biodata, marriage biodata directory, Indian matrimony, Punjabi matrimony, Sikh biodata, Hindu biodata, NRI matrimony, pay once matrimony'
+        },
+        { name: 'theme-color', content: '#0F5C5C' },
+        { name: 'robots', content: 'index, follow' },
+        // Open Graph
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'ShaadiPaper' },
+        { property: 'og:url', content: `${siteUrl}/` },
+        { property: 'og:title', content: 'ShaadiPaper — Simple, Private Matrimonial Biodata Directory' },
+        {
+          property: 'og:description',
+          content:
+            'One simple biodata. One fair payment. Zero subscriptions. Browse verified families across India and abroad with built-in phone privacy.'
+        },
+        { property: 'og:image', content: `${siteUrl}/og-image.svg` },
+        { property: 'og:locale', content: 'en_IN' },
+        // Twitter / X
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: 'ShaadiPaper — Simple, Private Matrimonial Biodata Directory' },
+        {
+          name: 'twitter:description',
+          content:
+            'One simple biodata. One fair payment. Zero subscriptions. Browse verified families across India and abroad.'
+        },
+        { name: 'twitter:image', content: `${siteUrl}/og-image.svg` }
       ],
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'canonical', href: `${siteUrl}/` },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
@@ -38,13 +74,14 @@ export default defineNuxtConfig({
     smtpPort: Number(process.env.SMTP_PORT || 587),
     smtpUser: process.env.SMTP_USER || '',
     smtpPass: process.env.SMTP_PASS || '',
-    smtpFrom: process.env.SMTP_FROM || 'BioData <no-reply@biodata.local>',
+    smtpFrom: process.env.SMTP_FROM || 'ShaadiPaper <no-reply@shaadipaper.com>',
     razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
     razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
-    adminEmail: process.env.ADMIN_EMAIL || 'admin@biodata.app',
+    adminEmail: process.env.ADMIN_EMAIL || 'admin@shaadipaper.com',
     adminPassword: process.env.ADMIN_PASSWORD || 'admin1234',
     public: {
-      appName: 'BioData',
+      appName: 'ShaadiPaper',
+      siteUrl,
       listingPriceInr: Number(process.env.LISTING_PRICE_INR || 499),
       razorpayEnabled: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET),
       razorpayKeyId: process.env.RAZORPAY_KEY_ID || ''

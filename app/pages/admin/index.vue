@@ -5,7 +5,10 @@ definePageMeta({
   layout: 'landing'
 })
 
-useHead({ title: 'Admin Panel — BioData' })
+useHead({
+  title: 'Admin Panel — ShaadiPaper',
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }]
+})
 
 type AdminTab = 'dashboard' | 'plans' | 'religions' | 'locations' | 'profiles' | 'settings'
 
@@ -37,7 +40,7 @@ const adminMe = ref<{
 })
 
 const loginForm = reactive({
-  email: 'admin@biodata.app',
+  email: 'admin@shaadipaper.com',
   password: ''
 })
 const loggingIn = ref(false)
@@ -57,7 +60,7 @@ const religions = ref<any[]>([])
 const locations = ref<any[]>([])
 const biodatasData = ref<{ items: any[]; reports: any[] }>({ items: [], reports: [] })
 const settingsForm = reactive({
-  appName: 'BioData',
+  appName: 'ShaadiPaper',
   supportEmail: '',
   supportWhatsapp: '',
   dailyContactLimit: 15,
@@ -540,7 +543,7 @@ async function saveSettings() {
             <line x1="8" y1="16" x2="13" y2="16" />
           </svg>
         </span>
-        <span>BioData Admin</span>
+        <span>ShaadiPaper Admin</span>
       </div>
 
       <h1 class="page-title" style="font-size: 1.5rem;">Sign in to Admin Panel</h1>
@@ -549,7 +552,7 @@ async function saveSettings() {
       </p>
 
       <div v-if="adminMe.usingDefaultPassword" class="banner banner--warning">
-        Default dev credentials active (<code>admin@biodata.app</code> / <code>admin1234</code>). Set <code>ADMIN_PASSWORD</code> in Dokploy Environment for production.
+        Default dev credentials active (<code>admin@shaadipaper.com</code> / <code>admin1234</code>). Set <code>ADMIN_PASSWORD</code> in Dokploy Environment for production.
       </div>
 
       <div v-if="errorMsg" class="banner banner--error">{{ errorMsg }}</div>
@@ -578,7 +581,7 @@ async function saveSettings() {
       </form>
 
       <div style="text-align: center; margin-top: 14px;">
-        <NuxtLink to="/" style="font-size: 0.88rem; font-weight: 700;">← Back to BioData</NuxtLink>
+        <NuxtLink to="/" style="font-size: 0.88rem; font-weight: 700;">← Back to ShaadiPaper</NuxtLink>
       </div>
     </div>
   </div>
@@ -596,7 +599,7 @@ async function saveSettings() {
               <line x1="8" y1="16" x2="13" y2="16" />
             </svg>
           </span>
-          <span>BioData <span class="chip chip--teal" style="margin-left: 4px;">Admin</span></span>
+          <span>{{ settingsForm.appName || 'ShaadiPaper' }} <span class="chip chip--teal" style="margin-left: 4px;">Admin</span></span>
         </div>
 
         <div class="admin-topbar__actions">
