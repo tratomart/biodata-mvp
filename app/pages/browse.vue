@@ -14,8 +14,11 @@ useHead({
 
 const { t } = useI18n()
 const { me, fetchMe } = useAuth()
+const { data: pubConfig } = await usePublicConfig()
 const route = useRoute()
 const router = useRouter()
+
+const brandName = computed(() => pubConfig.value?.settings.appName || 'ShaadiPaper')
 
 await fetchMe(true)
 
@@ -303,6 +306,27 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 </script>
 
 <template>
+  <header class="browse-brandbar">
+    <NuxtLink to="/" class="brand-lockup browse-brandbar__logo">
+      <span class="brand-badge browse-brandbar__badge" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2.5" />
+          <line x1="8" y1="8" x2="16" y2="8" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+          <line x1="8" y1="16" x2="13" y2="16" />
+        </svg>
+      </span>
+      <span>{{ brandName }}</span>
+    </NuxtLink>
+
+    <NuxtLink
+      :to="me?.authenticated ? '/me' : '/verify'"
+      class="browse-brandbar__action"
+    >
+      {{ me?.authenticated ? t('navMyBiodata') : 'Log in' }}
+    </NuxtLink>
+  </header>
+
   <section class="filter-strip filter-strip--compact" aria-label="Filter biodatas">
     <!-- Row 1: Search bar + Interactive Filters button -->
     <div class="search-bar-row">
@@ -842,6 +866,44 @@ function whatsappHref(phoneCode: string, phone: string, name: string) {
 </template>
 
 <style scoped>
+.browse-brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px 4px;
+  background: var(--bg-page);
+}
+
+.browse-brandbar__logo {
+  font-size: 1.04rem;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.browse-brandbar__badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.browse-brandbar__action {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+}
+
+.browse-brandbar__action:hover {
+  background: var(--bg-tint);
+  border-color: var(--brand-primary);
+  text-decoration: none;
+}
+
 .filter-strip--compact {
   padding: 10px 10px 9px;
   background: rgba(251, 250, 246, 0.96);

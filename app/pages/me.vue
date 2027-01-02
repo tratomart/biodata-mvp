@@ -5,7 +5,10 @@ useHead({ title: 'My Biodata — ShaadiPaper' })
 
 const { locale, setLocale } = useI18n()
 const { me, fetchMe, logout } = useAuth()
+const { data: pubConfig } = await usePublicConfig()
 const router = useRouter()
+
+const brandName = computed(() => pubConfig.value?.settings.appName || 'ShaadiPaper')
 
 await fetchMe(true)
 
@@ -62,7 +65,7 @@ async function removeSaved(id: string) {
 <template>
   <main class="page-content page-content--with-nav">
     <div class="me-header">
-      <div class="brand-lockup">
+      <NuxtLink to="/" class="brand-lockup" style="text-decoration: none;">
         <span class="brand-badge" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2.5" />
@@ -71,8 +74,8 @@ async function removeSaved(id: string) {
             <line x1="8" y1="16" x2="13" y2="16" />
           </svg>
         </span>
-        <span>My biodata</span>
-      </div>
+        <span>{{ brandName }}</span>
+      </NuxtLink>
 
       <button
         v-if="me?.authenticated"
